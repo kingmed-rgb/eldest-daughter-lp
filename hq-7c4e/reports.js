@@ -37,7 +37,10 @@
   var OTHER = '#9a8b8e';
 
   // New York calendar days, like the rest of the HQ.
-  var dayFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
+  // Days follow the Stripe account's own time zone (sent with the data), so days and months match the Stripe dashboard.
+  var TZ = 'America/New_York';
+  var mkDay = function (tz) { return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }); };
+  var dayFmt = mkDay(TZ);
   var dayKey = function (iso) { return dayFmt.format(new Date(iso)); };
   var toD = function (k) { return new Date(k + 'T00:00:00Z'); };
   var keyOf = function (d) { return d.toISOString().slice(0, 10); };
@@ -58,10 +61,12 @@
     data: null, period: store('period') || '30', group: null, metric: store('metric') || 'rev',
     dim: store('dim') || 'source', store: '', focus: store('focus') || '', from: store('from') || '', to: store('to') || '',
   };
-  if (S.metric === 'units' || S.metric === 'rev' || S.metric === 'orders' || S.metric === 'aov') {} else S.metric = 'rev';
+  if (!{ rev: 1, net: 1, units: 1, orders: 1, aov: 1 }[S.metric]) S.metric = 'rev';
   var products = [], colorOf = {}, WINE = '#6B0F28', GHOST = '#9a8b8e';
   var CHIPS = { '7': 1, '30': 1, '90': 1, '12m': 1, all: 1 };
-  var METRICS = { rev: 'revenue', units: 'units sold', orders: 'orders', aov: 'average order' };
+  var METRICS = { rev: 'gross', net: 'net', units: 'units sold', orders: 'orders', aov: 'average order' };
+  var isMoney = function (m) { return m !== 'units' && m !== 'orders'; };
+  var val = function (s) { return S.metric === 'net' ? s.net : s.amount; }; // money of one sale for the money views
 
   function today() { return dayKey(new Date().toISOString()); }
   function range() {
@@ -93,7 +98,9 @@
     }).then(function (d) {
       if (d.error) throw new Error(d.error);
       $('gate').hidden = true; $('app').hidden = false;
-      d.sales.forEach(function (s) { s.day = dayKey(s.when); s.name = short(s.product); s.net = s.amount - (s.refunded || 0); });
+      if (d.tz) { try { dayFmt = mkDay(d.tz); TZ = d.tz; } catch (er) {} }
+      // gross = what buyers paid (Stripe's gross volume); net = after refunds and fees (Stripe's net volume)
+      d.sales.forEach(function (s) { s.day = dayKey(s.when); s.name = short(s.product); s.net = s.amount - (s.refunded || 0) - (s.fee || 0); });
       S.data = d; prepare(); render();
     }).catch(function (e) { if (e) { $('r-status').textContent = '⚠ error'; $('r-status').title = 'could not load: ' + (e.message || e); $('gate').hidden = true; $('app').hidden = false; } })
       .then(function () { loading = false; });
@@ -119,10 +126,10 @@
       return s.day >= r[0] && s.day <= r[1] && (!S.store || s.store === S.store) && (noFocus || !S.focus || s.name === S.focus);
     });
   }
-  function agg() { return { rev: 0, units: 0, refunds: 0, ord: {}, by: {} }; }
-  function add(o, s) { o.rev += s.net; o.units += s.qty; o.refunds += s.refunded || 0; o.ord[s.order] = 1; o.by[s.name] = (o.by[s.name] || 0) + s.net; return o; }
+  function agg() { return { rev: 0, net: 0, fees: 0, units: 0, refunds: 0, ord: {}, by: {}, m: 0 }; }
+  function add(o, s) { o.rev += s.amount; o.net += s.net; o.fees += s.fee || 0; o.units += s.qty; o.refunds += s.refunded || 0; o.ord[s.order] = 1; o.m += val(s); o.by[s.name] = (o.by[s.name] || 0) + val(s); return o; }
   function sum(rows) { var o = agg(); rows.forEach(function (s) { add(o, s); }); return o; }
-  function mv(o, m) { var n = Object.keys(o.ord).length; m = m || S.metric; return m === 'rev' ? o.rev : m === 'units' ? o.units : m === 'orders' ? n : (n ? o.rev / n : 0); }
+  function mv(o, m) { var n = Object.keys(o.ord).length; m = m || S.metric; return m === 'rev' ? o.rev : m === 'net' ? o.net : m === 'units' ? o.units : m === 'orders' ? n : (n ? o.rev / n : 0); }
   function fmtM(v, m) { m = m || S.metric; return m === 'units' || m === 'orders' ? Math.round(v).toLocaleString('en-US') : money(v); }
   function change(cur, prev) {
     if (!prev) return cur ? '<span class="up">new</span>' : '';
@@ -147,14 +154,15 @@
     var B = bucketsOf(rc, g), partial = r[1] === today();
     syncControls(g);
 
-    $('r-status').textContent = new Date(S.data.generated).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + (S.data.complete ? '' : ' · older sales cut off');
-    $('r-status').title = 'loaded from Stripe at this time (New York)';
+    $('r-status').textContent = new Date(S.data.generated).toLocaleString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }) + (S.data.complete ? '' : ' · older sales cut off');
+    $('r-status').title = 'loaded from Stripe · days in ' + TZ + ', your Stripe time zone';
     $('r-unfocus').disabled = !S.focus;
 
     // the four tiles are also the chart's metric switch
-    $('r-kpis').innerHTML = ['rev', 'units', 'orders', 'aov'].map(function (m) {
+    $('r-kpis').innerHTML = ['rev', 'net', 'units', 'orders', 'aov'].map(function (m) {
       var cur = mv(a, m), was = mv(b, m), sub = hasPrev ? change(cur, was) : '<span class="muted">—</span>';
-      var tip = hasPrev ? 'the ' + len + ' days before: ' + fmtM(was, m) : 'nothing sold in the ' + len + ' days before';
+      var tip = (hasPrev ? 'the ' + len + ' days before: ' + fmtM(was, m) : 'nothing sold in the ' + len + ' days before') +
+        (m === 'net' ? '\nrefunds ' + money(a.refunds) + ' · fees ' + money(a.fees) : m === 'rev' ? '\nwhat buyers paid, before refunds and fees' : '');
       return '<button class="kpi-b" data-m="' + m + '" aria-pressed="' + (S.metric === m) + '" title="' + esc(tip) + '"><div class="k">' + METRICS[m] + '</div><div class="v">' + (m === 'aov' && !cur ? '–' : fmtM(cur, m)) + '</div><div class="d">' + sub + '</div></button>';
     }).join('');
 
@@ -250,17 +258,17 @@
     var len = diffDays(r[0], r[1]) + 1, pr = [addDays(r[0], -len), addDays(r[0], -1)];
     var rows = rowsIn(r, true), prev = rowsIn(pr, true), by = {}, pb = {}, ser = {};
     rows.forEach(function (s) { by[s.name] = add(by[s.name] || agg(), s); });
-    rowsIn(rc, true).forEach(function (s) { ser[s.name] = ser[s.name] || B.list.map(function () { return 0; }); var i = B.idx[bucketOf(s.day, g)]; if (i != null) ser[s.name][i] += s.net; });
+    rowsIn(rc, true).forEach(function (s) { ser[s.name] = ser[s.name] || B.list.map(function () { return 0; }); var i = B.idx[bucketOf(s.day, g)]; if (i != null) ser[s.name][i] += val(s); });
     prev.forEach(function (s) { pb[s.name] = add(pb[s.name] || agg(), s); });
-    var total = rows.reduce(function (t, s) { return t + s.net; }, 0) || 1, list = products, zeros = B.list.map(function () { return 0; });
+    var total = rows.reduce(function (t, s) { return t + val(s); }, 0) || 1, list = products, zeros = B.list.map(function () { return 0; });
     $('r-products').className = 'plist' + (S.focus ? ' focused' : '');
-    $('r-products').innerHTML = list.length ? '<div class="prow head"><span>product</span><span>by ' + g + '</span><span class="num">revenue</span><span class="num">units</span><span class="num">share</span><span class="num">change</span></div>' + list.map(function (p) {
-      var o = by[p.name] || agg(), sh = o.rev / total * 100, was = (pb[p.name] || agg()).rev;
-      var ch = hasPrev && (o.rev || was) ? change(o.rev, was) : '<span class="muted">—</span>';
+    $('r-products').innerHTML = list.length ? '<div class="prow head"><span>product</span><span>by ' + g + '</span><span class="num">' + (S.metric === 'net' ? 'net' : 'gross') + '</span><span class="num">units</span><span class="num">share</span><span class="num">change</span></div>' + list.map(function (p) {
+      var o = by[p.name] || agg(), sh = o.m / total * 100, was = (pb[p.name] || agg()).m;
+      var ch = hasPrev && (o.m || was) ? change(o.m, was) : '<span class="muted">—</span>';
       return '<div class="prow' + (S.focus === p.name ? ' on' : '') + '" role="button" tabindex="0" data-n="' + esc(p.name) + '" title="' + esc(p.name) + '">' +
         '<span class="nm"><span class="sw" style="background:' + colorOf[p.name] + '"></span>' + esc(p.name) + '</span>' +
         '<span class="sp">' + spark(ser[p.name] || zeros, colorOf[p.name], partial) + '</span>' +
-        '<span class="num rv' + (o.rev ? '' : ' mutedz') + '"><b>' + money(o.rev) + '</b></span><span class="num un">' + o.units + '</span>' +
+        '<span class="num rv' + (o.m ? '' : ' mutedz') + '"><b>' + money(o.m) + '</b></span><span class="num un">' + o.units + '</span>' +
         '<span class="shr"><span class="share"><i style="width:' + sh.toFixed(0) + '%"></i></span>' + sh.toFixed(0) + '%</span><span class="num ch">' + ch + '</span>' +
         '<span class="meta">' + o.units + ' · ' + sh.toFixed(0) + '% · ' + ch + '</span></div>';
     }).join('') : '';
@@ -270,21 +278,22 @@
   function dimOf(s) { return S.dim === 'store' ? s.store : S.dim === 'source' ? (s.source || 'not tracked') : countryName(s.country); }
   function dims(rows) {
     var by = {}; rows.forEach(function (s) { var k = dimOf(s); by[k] = add(by[k] || agg(), s); });
-    var keys = Object.keys(by).sort(function (p, q) { return by[q].rev - by[p].rev; }), total = rows.reduce(function (t, s) { return t + s.net; }, 0) || 1;
-    if (keys.length > 8) { var rest = agg(); keys.slice(7).forEach(function (k) { var o = by[k]; rest.rev += o.rev; Object.assign(rest.ord, o.ord); }); by['other (' + (keys.length - 7) + ')'] = rest; keys = keys.slice(0, 7).concat(['other (' + (keys.length - 7) + ')']); }
-    var max = keys.length ? Math.max.apply(null, keys.map(function (k) { return by[k].rev; })) || 1 : 1;
+    var keys = Object.keys(by).sort(function (p, q) { return by[q].m - by[p].m; }), total = rows.reduce(function (t, s) { return t + val(s); }, 0) || 1;
+    if (keys.length > 8) { var rest = agg(); keys.slice(7).forEach(function (k) { var o = by[k]; rest.m += o.m; Object.assign(rest.ord, o.ord); }); by['other (' + (keys.length - 7) + ')'] = rest; keys = keys.slice(0, 7).concat(['other (' + (keys.length - 7) + ')']); }
+    var max = keys.length ? Math.max.apply(null, keys.map(function (k) { return by[k].m; })) || 1 : 1;
     $('r-dims').innerHTML = keys.length ? keys.map(function (k) {
-      return '<div class="drow"><span class="nm" title="' + esc(k) + '">' + esc(k) + '</span><span class="bar2"><i style="width:' + (by[k].rev / max * 100).toFixed(1) + '%"></i></span><span class="num">' + money(by[k].rev) + '</span><span class="pc">' + (by[k].rev / total * 100).toFixed(0) + '%</span></div>';
+      return '<div class="drow"><span class="nm" title="' + esc(k) + '">' + esc(k) + '</span><span class="bar2"><i style="width:' + (by[k].m / max * 100).toFixed(1) + '%"></i></span><span class="num">' + money(by[k].m) + '</span><span class="pc">' + (by[k].m / total * 100).toFixed(0) + '%</span></div>';
     }).join('') : '';
   }
 
   function months(r) {
     var by = {};
     rowsIn([r[0].slice(0, 8) + '01', r[1]]).forEach(function (s) { var m = s.day.slice(0, 7); by[m] = add(by[m] || agg(), s); }); // whole months
-    var keys = Object.keys(by).sort().reverse(), max = Math.max.apply(null, keys.map(function (k) { return by[k].rev; }).concat([1]));
-    var cur = today().slice(0, 7);
-    $('r-months').innerHTML = '<thead><tr><th>month</th><th>orders</th><th>units</th><th>revenue</th><th>refunds</th></tr></thead><tbody>' + keys.map(function (k) {
-      return '<tr' + (k === cur ? ' class="now" title="this month so far"' : '') + '><td>' + label(k, 'month', true) + '</td><td>' + Object.keys(by[k].ord).length + '</td><td>' + by[k].units + '</td><td><span class="share"><i style="width:' + (by[k].rev / max * 100).toFixed(0) + '%"></i></span>' + money(by[k].rev) + '</td><td>' + (by[k].refunds ? money(by[k].refunds) : '<span class="muted">—</span>') + '</td></tr>';
+    var keys = Object.keys(by).sort().reverse(), cur = today().slice(0, 7);
+    var dash = function (v) { return v ? money(v) : '<span class="muted">—</span>'; };
+    $('r-months').innerHTML = '<thead><tr><th>month</th><th>orders</th><th>gross</th><th>refunds</th><th>fees</th><th>net</th></tr></thead><tbody>' + keys.map(function (k) {
+      var o = by[k];
+      return '<tr' + (k === cur ? ' class="now" title="this month so far"' : '') + '><td>' + label(k, 'month', true) + '</td><td>' + Object.keys(o.ord).length + '</td><td>' + money(o.rev) + '</td><td>' + dash(o.refunds) + '</td><td>' + dash(o.fees) + '</td><td><b>' + money(o.net) + '</b></td></tr>';
     }).join('') + '</tbody>';
   }
 
@@ -292,17 +301,17 @@
     var list = rows.slice().reverse(), cap = 300;
     $('r-sales').innerHTML = list.length ? list.slice(0, cap).map(function (s) {
       return '<div class="row"><div class="l"><div><span class="sw" style="background:' + colorOf[s.name] + '"></span>' + esc(s.name) + (s.qty > 1 ? ' × ' + s.qty : '') + '</div>' +
-        '<div class="small">' + esc(new Date(s.when).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })) + ' · ' + esc(s.store) + (s.country ? ' · ' + esc(countryName(s.country)) : '') + '</div>' +
+        '<div class="small">' + esc(new Date(s.when).toLocaleString('en-US', { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })) + ' · ' + esc(s.store) + (s.country ? ' · ' + esc(countryName(s.country)) : '') + '</div>' +
         '<span class="tag src">' + esc(s.source) + '</span>' + (s.campaign ? '<span class="tag">campaign ' + esc(s.campaign) + '</span>' : '') + (s.refunded ? '<span class="tag bad">refunded ' + money(s.refunded) + '</span>' : '') +
-        '</div><div class="r amt">' + money(s.amount) + '</div></div>';
+        '</div><div class="r"><div class="amt">' + money(s.amount) + '</div><div class="small" title="after refunds and fees">' + money(s.net) + '</div></div></div>';
     }).join('') + (list.length > cap ? '<div class="empty">+ ' + (list.length - cap) + ' more in the csv</div>' : '') : '';
   }
 
   function csv() {
     var r = range(), rows = rowsIn(r);
     var q = function (v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    var out = [['date (new york)', 'time (utc)', 'order', 'product', 'units', 'amount', 'refunded', 'net', 'currency', 'store', 'source', 'campaign', 'country']]
-      .concat(rows.map(function (s) { return [s.day, s.when, s.order, s.name, s.qty, s.amount.toFixed(2), (s.refunded || 0).toFixed(2), s.net.toFixed(2), s.currency, s.store, s.source, s.campaign, s.country]; }))
+    var out = [['date (' + TZ + ')', 'time (utc)', 'order', 'product', 'units', 'gross', 'refunded', 'fee', 'net', 'currency', 'store', 'source', 'campaign', 'country']]
+      .concat(rows.map(function (s) { return [s.day, s.when, s.order, s.name, s.qty, s.amount.toFixed(2), (s.refunded || 0).toFixed(2), (s.fee || 0).toFixed(2), s.net.toFixed(2), s.currency, s.store, s.source, s.campaign, s.country]; }))
       .map(function (l) { return l.map(q).join(','); }).join('\n');
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([out], { type: 'text/csv' }));
