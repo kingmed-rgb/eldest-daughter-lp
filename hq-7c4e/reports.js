@@ -1,4 +1,5 @@
-// HQ reports: every sale of every product, by period, grouped by day / week / month, as curves or stacked bars.
+// HQ reports: every sale of every product, by period. One main chart (the metric picked on the tiles), one row per product
+// with its own mini chart (click to focus the page on it), where sales come from, months, and the sales list.
 // Data: /api/admin?view=reports (one request; all grouping and filtering happens here, so switching a filter is instant).
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -48,11 +49,13 @@
   var countryName = (function () { var dn; try { dn = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {} return function (c) { if (!c) return 'unknown'; if (c.length === 2 && dn) { try { return dn.of(c); } catch (e) {} } return c; }; })();
 
   var S = {
-    data: null, period: store('period') || '30', group: null, metric: store('metric') || 'rev', chart: store('chart') || 'line',
-    dim: 'product', store: '', hidden: {}, sort: null, from: '', to: '',
+    data: null, period: store('period') || '30', group: null, metric: store('metric') || 'rev',
+    dim: store('dim') || 'source', store: '', focus: store('focus') || '', from: '', to: '',
   };
-  try { S.hidden = JSON.parse(store('hidden') || '{}'); } catch (e) {}
-  var products = [], colorOf = {};
+  if (S.metric === 'units' || S.metric === 'rev' || S.metric === 'orders' || S.metric === 'aov') {} else S.metric = 'rev';
+  var products = [], colorOf = {}, WINE = '#6B0F28', GHOST = '#9a8b8e';
+  var CHIPS = { '7': 1, '30': 1, '90': 1, '12m': 1, all: 1 };
+  var METRICS = { rev: 'revenue', units: 'units sold', orders: 'orders', aov: 'average order' };
 
   function today() { return dayKey(new Date().toISOString()); }
   function range() {
@@ -97,27 +100,32 @@
       colorOf[n] = i < PALETTE.length ? PALETTE[i] : OTHER;
       return { name: n, first: first[n], allTime: tot[n] };
     });
+    if (S.focus && !tot[S.focus]) S.focus = '';
     var sel = $('r-store'), cur = S.store;
     sel.innerHTML = '<option value="">all stores</option>' + Object.keys(stores).sort().map(function (k) { return '<option' + (k === cur ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('');
   }
 
   // ---------- numbers ----------
-  function rowsIn(r, ignoreHidden) {
+  // rows in a date range, store filter applied; the product focus is applied unless noFocus
+  function rowsIn(r, noFocus) {
     return S.data.sales.filter(function (s) {
-      return s.day >= r[0] && s.day <= r[1] && (!S.store || s.store === S.store) && (ignoreHidden || !S.hidden[s.name]);
+      return s.day >= r[0] && s.day <= r[1] && (!S.store || s.store === S.store) && (noFocus || !S.focus || s.name === S.focus);
     });
   }
-  function sum(rows) {
-    var o = { rev: 0, units: 0, refunds: 0, orders: {} };
-    rows.forEach(function (s) { o.rev += s.net; o.units += s.qty; o.refunds += s.refunded || 0; o.orders[s.order] = 1; });
-    o.orders = Object.keys(o.orders).length; return o;
-  }
-  function val(s) { return S.metric === 'units' ? s.qty : s.net; }
-  function fmt(v) { return S.metric === 'units' ? Math.round(v).toLocaleString('en-US') : money(v); }
+  function agg() { return { rev: 0, units: 0, refunds: 0, ord: {}, by: {} }; }
+  function add(o, s) { o.rev += s.net; o.units += s.qty; o.refunds += s.refunded || 0; o.ord[s.order] = 1; o.by[s.name] = (o.by[s.name] || 0) + s.net; return o; }
+  function sum(rows) { var o = agg(); rows.forEach(function (s) { add(o, s); }); return o; }
+  function mv(o, m) { var n = Object.keys(o.ord).length; m = m || S.metric; return m === 'rev' ? o.rev : m === 'units' ? o.units : m === 'orders' ? n : (n ? o.rev / n : 0); }
+  function fmtM(v, m) { m = m || S.metric; return m === 'units' || m === 'orders' ? Math.round(v).toLocaleString('en-US') : money(v); }
   function change(cur, prev) {
-    if (!prev) return cur ? '<span class="up">new</span>' : '<span class="muted">–</span>';
+    if (!prev) return cur ? '<span class="up">new</span>' : '';
     var p = (cur - prev) / Math.abs(prev) * 100;
     return '<span class="' + (p >= 0 ? 'up' : 'down') + '">' + (p >= 0 ? '▲ ' : '▼ ') + Math.abs(p).toFixed(0) + '%</span>';
+  }
+  function bucketsOf(r, g) {
+    var list = [], seen = {};
+    for (var k = r[0]; k <= r[1]; k = addDays(k, 1)) { var bk = bucketOf(k, g); if (seen[bk] == null) { seen[bk] = list.length; list.push(bk); } }
+    return { list: list, idx: seen };
   }
 
   // ---------- render ----------
@@ -126,184 +134,157 @@
     var r = range(), g = S.group || autoGroup(r), len = diffDays(r[0], r[1]) + 1;
     var pr = [addDays(r[0], -len), addDays(r[0], -1)];
     var rows = rowsIn(r), prev = rowsIn(pr);
-    var a = sum(rows), b = sum(prev), hasPrev = b.orders > 0; // nothing sold before → no comparison to show
-    var cmp = function (x, y) { return hasPrev ? change(x, y) : ''; };
+    var a = sum(rows), b = sum(prev), hasPrev = Object.keys(b.ord).length > 0; // nothing sold before → nothing to compare
+    var B = bucketsOf(r, g), partial = r[1] === today();
     syncControls(g);
 
     $('r-status').textContent = label(r[0], 'day', true) + ' – ' + label(r[1], 'day', true) + ' · ' + len + ' day' + (len === 1 ? '' : 's') +
-      (hasPrev ? ' · compared with the ' + len + ' days before' : '') + ' · updated ' + new Date(S.data.generated).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' NY' +
+      (hasPrev ? ' · vs the ' + len + ' days before' : '') + ' · updated ' + new Date(S.data.generated).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' NY' +
       (S.data.complete ? '' : ' · older sales cut off (too many to load)');
+    $('r-focus').innerHTML = S.focus ? '<button class="focus-chip" id="r-unfocus" title="show all products"><i style="background:' + colorOf[S.focus] + '"></i>' + esc(S.focus) + ' ✕</button>' : '';
 
-    // long periods: per month reads better than per day
-    var perMonth = len > 92, pace = perMonth ? a.rev / (len / 30.44) : a.rev / len;
-    // best day / week / month in the period
-    var byB = {}; rows.forEach(function (s) { var k = bucketOf(s.day, g); byB[k] = (byB[k] || 0) + s.net; });
-    var bestK = Object.keys(byB).sort(function (p, q) { return byB[q] - byB[p]; })[0];
-    var last = a.refunds || b.refunds
-      ? ['refunds', money(a.refunds), hasPrev ? '<span class="muted">' + money(b.refunds) + ' before</span>' : '']
-      : ['best ' + g, bestK ? money(byB[bestK]) : '–', bestK ? '<span class="muted">' + esc(label(bestK, g, true)) + '</span>' : ''];
-    $('r-kpis').innerHTML = [
-      ['revenue', money(a.rev), cmp(a.rev, b.rev)], ['units sold', a.units.toLocaleString('en-US'), cmp(a.units, b.units)],
-      ['orders', a.orders.toLocaleString('en-US'), cmp(a.orders, b.orders)], ['average order', a.orders ? money(a.rev / a.orders) : '–', cmp(a.orders ? a.rev / a.orders : 0, b.orders ? b.rev / b.orders : 0)],
-      [perMonth ? 'per month' : 'per day', money(pace), cmp(a.rev, b.rev)], last,
-    ].map(function (k) { return '<div class="card kpi" style="margin:0"><div class="k">' + k[0] + '</div><div class="v">' + k[1] + '</div><div class="d">' + k[2] + '</div></div>'; }).join('');
+    // the four tiles are also the chart's metric switch
+    $('r-kpis').innerHTML = ['rev', 'units', 'orders', 'aov'].map(function (m) {
+      var cur = mv(a, m), was = mv(b, m), sub = hasPrev ? change(cur, was) + (was ? ' <span class="muted">from ' + fmtM(was, m) + '</span>' : '') : '';
+      if (m === 'rev' && a.refunds) sub += (sub ? ' · ' : '') + '<span class="muted">' + money(a.refunds) + ' refunded</span>';
+      return '<button class="kpi-b" data-m="' + m + '" aria-pressed="' + (S.metric === m) + '"><div class="k">' + METRICS[m] + '</div><div class="v">' + (m === 'aov' && !cur ? '–' : fmtM(cur, m)) + '</div><div class="d">' + sub + '</div></button>';
+    }).join('');
 
-    legend(r);
-    chart(r, g, rows, pr, hasPrev ? prev : null);
-    table(r, len, rows, hasPrev ? prev : null);
+    chart(r, g, B, rows, pr, hasPrev ? prev : null, partial, len, a);
+    productList(r, g, B, hasPrev, partial);
+    dims(rows);
     months(r);
     salesList(rows);
   }
 
   function syncControls(g) {
-    $('r-period').value = S.period;
-    $('r-custom').hidden = S.period !== 'custom';
     var press = function (id, v) { document.querySelectorAll('#' + id + ' button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === v); }); };
-    press('r-group', g); press('r-metric', S.metric); press('r-chart', S.chart); press('r-dim', S.dim);
+    press('r-period', CHIPS[S.period] ? S.period : ''); press('r-group', g); press('r-dim', S.dim);
+    $('r-more').value = CHIPS[S.period] ? '' : S.period;
+    $('r-custom').hidden = S.period !== 'custom';
+    if (S.period === 'custom') { var r = range(); $('r-from').value = r[0]; $('r-to').value = r[1]; }
   }
 
-  function legend(r) {
-    var inRange = {}; rowsIn(r, true).forEach(function (s) { inRange[s.name] = 1; });
-    var list = products.filter(function (p) { return inRange[p.name]; });
-    $('r-legend').innerHTML = list.length ? list.map(function (p) {
-      return '<button class="lg" data-n="' + esc(p.name) + '" aria-pressed="' + !S.hidden[p.name] + '"><i style="background:' + colorOf[p.name] + '"></i>' + esc(p.name) + '</button>';
-    }).join('') + (list.length > 1 ? '<button class="lg" data-n="*" aria-pressed="true">show all</button>' : '') : '';
-  }
-
-  // ---------- chart (SVG, no library) ----------
-  var hover = null;
-  function chart(r, g, rows, pr, prevRows) {
-    var svg = $('r-svg'), box = $('r-chart-box'), W = Math.max(300, box.clientWidth), H = 300;
-    var M = { l: 58, r: 12, t: 12, b: 28 }, iw = W - M.l - M.r, ih = H - M.t - M.b;
+  // ---------- main chart: one series, columns, the period before as a dashed line ----------
+  function chart(r, g, B, rows, pr, prevRows, partial, len, a) {
+    var svg = $('r-svg'), box = $('r-chart-box'), W = Math.max(300, box.clientWidth), H = W < 560 ? 240 : 300;
+    var M = { l: 54, r: 8, t: 22, b: 28 }, iw = W - M.l - M.r, ih = H - M.t - M.b;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = '';
-    $('r-chart-title').textContent = (S.metric === 'units' ? 'units sold' : 'revenue') + ' by ' + g;
+    var n = B.list.length, cur = B.list.map(agg), was = B.list.map(agg), off = diffDays(pr[0], r[0]);
+    rows.forEach(function (s) { var i = B.idx[bucketOf(s.day, g)]; if (i != null) add(cur[i], s); });
+    (prevRows || []).forEach(function (s) { var i = B.idx[bucketOf(addDays(s.day, off), g)]; if (i != null) add(was[i], s); });
+    var v = cur.map(function (o) { return mv(o); }), pv = was.map(function (o) { return mv(o); });
+    var color = S.focus ? colorOf[S.focus] : WINE;
 
-    // buckets
-    var buckets = [], seen = {};
-    for (var k = r[0]; k <= r[1]; k = addDays(k, 1)) { var bk = bucketOf(k, g); if (seen[bk] == null) { seen[bk] = buckets.length; buckets.push(bk); } }
-    var names = products.map(function (p) { return p.name; }).filter(function (n) { return !S.hidden[n] && rows.some(function (s) { return s.name === n; }); });
-    var grid = buckets.map(function () { var o = {}; names.forEach(function (n) { o[n] = 0; }); o._t = 0; return o; });
-    rows.forEach(function (s) { var i = seen[bucketOf(s.day, g)]; if (i == null) return; grid[i][s.name] += val(s); grid[i]._t += val(s); });
-    // previous period, aligned bucket by bucket (only drawn in "total" mode)
-    var prevT = buckets.map(function () { return 0; }), off = diffDays(pr[0], r[0]);
-    (prevRows || []).forEach(function (s) { var i = seen[bucketOf(addDays(s.day, off), g)]; if (i != null) prevT[i] += val(s); });
+    $('r-chart-title').textContent = METRICS[S.metric] + ' by ' + g + (S.focus ? ' · ' + S.focus : '');
+    var best = -1; v.forEach(function (x, i) { if (x > 0 && (best < 0 || x > v[best])) best = i; });
+    var bits = [];
+    if (S.metric === 'rev') bits.push(len > 92 ? money(a.rev / (len / 30.44)) + ' a month on average' : money(a.rev / len) + ' a day on average');
+    if (best >= 0 && n > 1) bits.push('best ' + g + ': ' + label(B.list[best], g, true) + ', ' + fmtM(v[best]));
+    if (prevRows) bits.push('dashed line: the period before');
+    if (partial && n > 1) bits.push('faded: ' + (g === 'day' ? 'today' : 'this ' + g) + ' so far');
+    $('r-chart-sub').textContent = bits.join(' · ');
 
-    var mode = S.chart, maxV = 0;
-    grid.forEach(function (o, i) {
-      if (mode === 'line') names.forEach(function (n) { maxV = Math.max(maxV, o[n]); });
-      else maxV = Math.max(maxV, o._t);
-      if (mode === 'total') maxV = Math.max(maxV, prevT[i]);
-    });
-    var partial = r[1] === today(); // the last day / week / month is not over yet
-    var bits = [mode === 'total' ? (prevRows ? 'grey: the period before' : '') : names.length + ' product' + (names.length === 1 ? '' : 's')];
-    if (partial && buckets.length > 1) bits.push('faded: ' + (g === 'day' ? 'today' : 'this ' + g) + ' so far');
-    $('r-chart-sub').textContent = bits.filter(Boolean).join(' · ');
-    var ticks = niceTicks(maxV || 1), top = ticks[ticks.length - 1];
-    var n = buckets.length, step = iw / n;
-    var x = function (i) { return M.l + step * (i + 0.5); }, y = function (v) { return M.t + ih - v / top * ih; };
-    var el = function (tag, at, parent) { var e = document.createElementNS(NS, tag); for (var a in at) e.setAttribute(a, at[a]); (parent || svg).appendChild(e); return e; };
+    var maxV = Math.max.apply(null, v.concat(prevRows ? pv : []).concat([0]));
+    var ticks = niceTicks(maxV || 1), top = ticks[ticks.length - 1], step = iw / n;
+    var x = function (i) { return M.l + step * (i + 0.5); }, y = function (val) { return M.t + ih - val / top * ih; };
+    var el = function (tag, at) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; };
+    var tickTxt = function (t) { return S.metric === 'units' || S.metric === 'orders' ? t : money(t, t >= 100 || t === 0 ? 0 : 2); };
 
     ticks.forEach(function (t) {
-      el('line', { x1: M.l, x2: W - M.r, y1: y(t), y2: y(t), stroke: t ? '#EBDCCD' : '#cdbcb0', 'stroke-width': 1 });
-      var tx = el('text', { x: M.l - 8, y: y(t) + 4, 'text-anchor': 'end' }); tx.textContent = S.metric === 'units' ? t : money(t, t >= 100 || t === 0 ? 0 : 2);
+      el('line', { x1: M.l, x2: W - M.r, y1: y(t), y2: y(t), stroke: t ? '#EFE3D6' : '#cdbcb0', 'stroke-width': 1 });
+      el('text', { x: M.l - 8, y: y(t) + 4, 'text-anchor': 'end' }).textContent = tickTxt(t);
     });
-    var every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 70))));
-    buckets.forEach(function (b, i) { if (i % every) return; var t = el('text', { x: x(i), y: H - 8, 'text-anchor': 'middle' }); t.textContent = label(b, g); });
+    var every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 64))));
+    B.list.forEach(function (bk, i) { if (!(i % every)) el('text', { x: x(i), y: H - 8, 'text-anchor': 'middle' }).textContent = label(bk, g); });
 
-    if (!names.length) { var e = el('text', { x: M.l + iw / 2, y: M.t + ih / 2, 'text-anchor': 'middle' }); e.textContent = 'no sales in this period'; }
-    if (mode === 'bar') {
-      var bw = Math.max(2, Math.min(40, step * 0.7));
-      grid.forEach(function (o, i) {
-        var base = 0, segs = names.filter(function (nm) { return o[nm] > 0; });
-        segs.forEach(function (nm, j) {
-          var y0 = y(base), y1 = y(base + o[nm]), h = y0 - y1 - (j ? 2 : 0); base += o[nm];
-          if (h <= 0) return;
-          var isTop = j === segs.length - 1, rr = isTop ? Math.min(4, h, bw / 2) : 0, x0 = x(i) - bw / 2, yy = y0 - (j ? 2 : 0) - h;
-          el('path', { fill: colorOf[nm], opacity: partial && i === n - 1 && n > 1 ? 0.4 : 1, d: 'M' + x0 + ',' + (yy + h) + 'V' + (yy + rr) + (rr ? 'Q' + x0 + ',' + yy + ' ' + (x0 + rr) + ',' + yy : '') + 'H' + (x0 + bw - rr) + (rr ? 'Q' + (x0 + bw) + ',' + yy + ' ' + (x0 + bw) + ',' + (yy + rr) : '') + 'V' + (yy + h) + 'Z' });
-        });
-      });
-    } else {
-      var series = mode === 'total' ? [{ c: '#6B0F28', v: grid.map(function (o) { return o._t; }), area: true }].concat(prevRows ? [{ c: '#9a8b8e', v: prevT, dash: true }] : [])
-        : names.map(function (nm) { return { c: colorOf[nm], v: grid.map(function (o) { return o[nm]; }) }; });
-      series.forEach(function (s) {
-        var pt = function (v, i) { return x(i).toFixed(1) + ',' + y(v).toFixed(1); };
-        var d = s.v.map(function (v, i) { return (i ? 'L' : 'M') + pt(v, i); }).join('');
-        if (s.area && n > 1) el('path', { d: d + 'L' + x(n - 1) + ',' + y(0) + 'L' + x(0) + ',' + y(0) + 'Z', fill: 'rgba(107,15,40,.08)' });
-        var cut = partial && !s.dash && n > 1; // the unfinished last bucket gets its own faded dashed segment
-        var dMain = cut ? s.v.slice(0, n - 1).map(function (v, i) { return (i ? 'L' : 'M') + pt(v, i); }).join('') : d;
-        var line = { fill: 'none', stroke: s.c, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
-        el('path', Object.assign({ d: dMain, 'stroke-dasharray': s.dash ? '5 4' : 'none' }, line));
-        if (cut) el('path', Object.assign({ d: 'M' + pt(s.v[n - 2], n - 2) + 'L' + pt(s.v[n - 1], n - 1), 'stroke-dasharray': '3 4', opacity: 0.55 }, line));
-        if (n <= 1 || n <= 14) s.v.forEach(function (v, i) { el('circle', { cx: x(i), cy: y(v), r: 4, fill: s.dash ? '#FFFCF6' : s.c, stroke: s.dash ? s.c : '#FFFCF6', 'stroke-width': 2 }); });
-      });
-    }
+    if (!rows.length) el('text', { x: M.l + iw / 2, y: M.t + ih / 2, 'text-anchor': 'middle' }).textContent = 'no sales in this period';
+    var bw = Math.max(2, Math.min(46, step * 0.66));
+    v.forEach(function (val, i) {
+      if (val <= 0) return;
+      var h = Math.max(2, y(0) - y(val)), x0 = x(i) - bw / 2, y0 = y(0) - h, rr = Math.min(4, h, bw / 2);
+      el('path', { fill: color, opacity: partial && i === n - 1 && n > 1 ? 0.35 : 1, d: 'M' + x0 + ',' + y(0) + 'V' + (y0 + rr) + 'Q' + x0 + ',' + y0 + ' ' + (x0 + rr) + ',' + y0 + 'H' + (x0 + bw - rr) + 'Q' + (x0 + bw) + ',' + y0 + ' ' + (x0 + bw) + ',' + (y0 + rr) + 'V' + y(0) + 'Z' });
+    });
+    if (prevRows && n > 1) el('path', { d: pv.map(function (val, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(val).toFixed(1); }).join(''), fill: 'none', stroke: GHOST, 'stroke-width': 1.5, 'stroke-dasharray': '4 4', 'stroke-linejoin': 'round' });
+    // one direct label: the best bucket
+    if (best >= 0 && n > 1) el('text', { x: x(best), y: y(v[best]) - 7, 'text-anchor': 'middle', style: 'fill:#2B1218;font-weight:600' }).textContent = fmtM(v[best]);
 
-    // hover layer: crosshair + tooltip for the nearest bucket
-    var cross = el('line', { y1: M.t, y2: M.t + ih, stroke: '#5E434A', 'stroke-width': 1, 'stroke-dasharray': '3 3', visibility: 'hidden' });
-    var hit = el('rect', { x: M.l, y: M.t, width: iw, height: ih, fill: 'transparent' });
-    var tip = $('r-tip');
-    hover = function (ev) {
+    var hl = el('rect', { y: M.t, height: ih, width: step, fill: 'rgba(107,15,40,.06)', visibility: 'hidden' });
+    svg.insertBefore(hl, svg.firstChild);
+    var hit = el('rect', { x: M.l, y: 0, width: iw, height: H, fill: 'transparent' }), tip = $('r-tip');
+    var show = function (ev) {
       var rect = svg.getBoundingClientRect(), px = (ev.clientX - rect.left) * W / rect.width;
       var i = Math.max(0, Math.min(n - 1, Math.floor((px - M.l) / step)));
-      cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
-      var o = grid[i], list = names.filter(function (nm) { return o[nm]; }).sort(function (p, q) { return o[q] - o[p]; });
-      tip.innerHTML = '<b>' + esc(label(buckets[i], g, true)) + (partial && i === n - 1 ? ' · so far' : '') + '</b>' +
-        (mode === 'total' ? '' : list.map(function (nm) { return '<div class="tr"><span><i style="background:' + colorOf[nm] + '"></i>' + esc(nm) + '</span><span>' + fmt(o[nm]) + '</span></div>'; }).join('')) +
-        '<div class="tr" style="border-top:1px solid #EBDCCD;margin-top:4px;padding-top:4px"><span>total</span><span><b style="display:inline;margin:0">' + fmt(o._t) + '</b></span></div>' +
-        (mode === 'total' && prevRows ? '<div class="tr muted"><span>period before</span><span>' + fmt(prevT[i]) + '</span></div>' : '');
+      hl.setAttribute('x', M.l + step * i); hl.setAttribute('visibility', 'visible');
+      var o = cur[i], drivers = Object.keys(o.by).sort(function (p, q) { return o.by[q] - o.by[p]; }).slice(0, 5);
+      tip.innerHTML = '<b>' + esc(label(B.list[i], g, true)) + (partial && i === n - 1 ? ' · so far' : '') + '</b><div class="big">' + fmtM(v[i]) + '</div>' +
+        (prevRows ? '<div class="tr muted"><span>period before</span><span>' + fmtM(pv[i]) + (pv[i] ? ' ' + change(v[i], pv[i]) : '') + '</span></div>' : '') +
+        (!S.focus && drivers.length > 1 ? '<div style="border-top:1px solid #EBDCCD;margin-top:6px;padding-top:6px">' + drivers.map(function (nm) { return '<div class="tr"><span><i style="background:' + colorOf[nm] + '"></i>' + esc(nm) + '</span><span>' + money(o.by[nm]) + '</span></div>'; }).join('') + '</div>' : '');
       tip.hidden = false;
       var left = (x(i) / W) * rect.width, tw = tip.offsetWidth;
-      tip.style.left = Math.max(0, Math.min(rect.width - tw, left + (left > rect.width / 2 ? -tw - 12 : 12))) + 'px';
-      tip.style.top = '8px';
+      tip.style.left = Math.max(0, Math.min(rect.width - tw, left + (left > rect.width / 2 ? -tw - 14 : 14))) + 'px';
+      tip.style.top = '4px';
     };
-    hit.addEventListener('mousemove', hover);
-    hit.addEventListener('touchstart', function (e) { hover(e.touches[0]); }, { passive: true });
-    hit.addEventListener('mouseleave', function () { cross.setAttribute('visibility', 'hidden'); tip.hidden = true; });
+    hit.addEventListener('mousemove', show);
+    hit.addEventListener('touchstart', function (e) { show(e.touches[0]); }, { passive: true });
+    hit.addEventListener('touchmove', function (e) { show(e.touches[0]); }, { passive: true });
+    hit.addEventListener('mouseleave', function () { hl.setAttribute('visibility', 'hidden'); tip.hidden = true; });
   }
   function niceTicks(max) {
     var raw = max / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mag;
     var st = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * mag;
-    if (S.metric === 'units') st = Math.max(1, Math.ceil(st));
+    if (S.metric === 'units' || S.metric === 'orders') st = Math.max(1, Math.ceil(st));
     var out = []; for (var v = 0; v <= max + st * 0.001 || out.length < 2; v += st) out.push(+v.toFixed(2));
     if (out[out.length - 1] < max) out.push(+(out[out.length - 1] + st).toFixed(2));
     return out;
   }
 
-  // ---------- breakdown table ----------
-  function dimOf(s) { return S.dim === 'product' ? s.name : S.dim === 'store' ? s.store : S.dim === 'source' ? (s.source || 'not tracked') : countryName(s.country); }
-  function table(r, len, rows, prev) {
-    var by = {}, pb = {};
-    var add = function (m, s) { var k = dimOf(s); m[k] = m[k] || { units: 0, rev: 0, orders: {}, refunds: 0 }; m[k].units += s.qty; m[k].rev += s.net; m[k].orders[s.order] = 1; m[k].refunds += s.refunded || 0; };
-    var hasPrev = !!prev; prev = prev || [];
-    rows.forEach(function (s) { add(by, s); }); prev.forEach(function (s) { add(pb, s); });
-    var total = Object.keys(by).reduce(function (a, k) { return a + by[k].rev; }, 0) || 1;
-    var isP = S.dim === 'product', firstOf = {}; products.forEach(function (p) { firstOf[p.name] = p.first; });
-    var cols = [['name', S.dim], ['units', 'units'], ['rev', 'revenue'], ['share', 'share']].concat(hasPrev ? [['prev', 'period before'], ['chg', 'change']] : []);
-    if (isP) cols.push(['first', 'first sale'], ['pd', 'per day since launch']);
-    var list = Object.keys(by).map(function (k) {
-      var live = isP ? Math.max(1, diffDays(firstOf[k], today()) + 1) : 0, allRev = isP ? products.filter(function (p) { return p.name === k; })[0].allTime : 0;
-      return { name: k, units: by[k].units, rev: by[k].rev, share: by[k].rev / total, prev: (pb[k] || {}).rev || 0, chg: ((by[k].rev - ((pb[k] || {}).rev || 0)) / (((pb[k] || {}).rev) || 1)), first: firstOf[k] || '', pd: isP ? allRev / live : 0 };
-    });
-    var sk = S.sort && cols.some(function (c) { return c[0] === S.sort.k; }) ? S.sort : { k: 'rev', d: -1 };
-    list.sort(function (p, q) { return (p[sk.k] > q[sk.k] ? 1 : p[sk.k] < q[sk.k] ? -1 : 0) * sk.d; });
-    var a = sum(rows), b = sum(prev);
-    var newCut = addDays(today(), -30);
-    $('r-table').innerHTML = '<thead><tr>' + cols.map(function (c) { return '<th data-k="' + c[0] + '">' + c[1] + (sk.k === c[0] ? (sk.d < 0 ? ' ↓' : ' ↑') : '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      (list.length ? list.map(function (x) {
-        return '<tr><td>' + (isP ? '<span class="sw" style="background:' + colorOf[x.name] + '"></span>' : '') + esc(x.name) + (isP && x.first >= newCut ? ' <span class="tag new">new</span>' : '') + '</td><td>' + x.units + '</td><td>' + money(x.rev) + '</td>' +
-          '<td><span class="share"><i style="width:' + (x.share * 100).toFixed(0) + '%"></i></span>' + (x.share * 100).toFixed(0) + '%</td>' + (hasPrev ? '<td>' + money(x.prev) + '</td><td>' + change(x.rev, x.prev) + '</td>' : '') +
-          (isP ? '<td>' + esc(label(x.first, 'day', true)) + '</td><td>' + money(x.pd) + '</td>' : '') + '</tr>';
-      }).join('') + '<tr class="tot"><td>total</td><td>' + a.units + '</td><td>' + money(a.rev) + '</td><td>100%</td>' + (hasPrev ? '<td>' + money(b.rev) + '</td><td>' + change(a.rev, b.rev) + '</td>' : '') + (isP ? '<td></td><td></td>' : '') + '</tr>'
-        : '<tr><td colspan="' + cols.length + '" class="muted">no sales in this period</td></tr>') + '</tbody>';
+  // ---------- products: one row each, with its own mini chart (small multiples, not 8 tangled lines) ----------
+  function spark(vals, color, partial) {
+    var n = vals.length, max = Math.max.apply(null, vals.concat([0])) || 1, w = 130, h = 30, step = w / n, bw = Math.max(1, step - (n > 40 ? 0.5 : 1.5));
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="' + w + '" y1="' + (h - 0.5) + '" y2="' + (h - 0.5) + '" stroke="#EBDCCD"/>' +
+      vals.map(function (v, i) { if (v <= 0) return ''; var bh = Math.max(1.5, v / max * (h - 2)); return '<rect x="' + (i * step).toFixed(2) + '" y="' + (h - bh).toFixed(2) + '" width="' + bw.toFixed(2) + '" height="' + bh.toFixed(2) + '" rx="1" fill="' + color + '"' + (partial && i === n - 1 && n > 1 ? ' opacity=".4"' : '') + '/>'; }).join('') + '</svg>';
+  }
+  function productList(r, g, B, hasPrev, partial) {
+    var len = diffDays(r[0], r[1]) + 1, pr = [addDays(r[0], -len), addDays(r[0], -1)];
+    var rows = rowsIn(r, true), prev = rowsIn(pr, true), by = {}, pb = {}, ser = {};
+    rows.forEach(function (s) { by[s.name] = add(by[s.name] || agg(), s); ser[s.name] = ser[s.name] || B.list.map(function () { return 0; }); var i = B.idx[bucketOf(s.day, g)]; if (i != null) ser[s.name][i] += s.net; });
+    prev.forEach(function (s) { pb[s.name] = add(pb[s.name] || agg(), s); });
+    var total = rows.reduce(function (t, s) { return t + s.net; }, 0) || 1, newCut = addDays(today(), -30);
+    var list = products.filter(function (p) { return by[p.name]; }).sort(function (p, q) { return by[q.name].rev - by[p.name].rev; });
+    $('r-products').className = 'plist' + (S.focus ? ' focused' : '');
+    $('r-products').innerHTML = list.length ? '<div class="prow head"><span>product</span><span>by ' + g + '</span><span class="num">revenue</span><span class="num">units</span><span class="num">share</span><span class="num">' + (hasPrev ? 'change' : '') + '</span></div>' + list.map(function (p) {
+      var o = by[p.name], sh = o.rev / total * 100, was = (pb[p.name] || agg()).rev, live = Math.max(1, diffDays(p.first, today()) + 1);
+      var ch = hasPrev ? change(o.rev, was) : '';
+      return '<div class="prow' + (S.focus === p.name ? ' on' : '') + '" role="button" tabindex="0" data-n="' + esc(p.name) + '">' +
+        '<span class="nm"><b><span class="sw" style="background:' + colorOf[p.name] + '"></span>' + esc(p.name) + '</b>' + (p.first >= newCut ? ' <span class="tag new">new</span>' : '') +
+        '<span class="small">since ' + esc(label(p.first, 'day', true)) + ' · ' + money(p.allTime / live) + '/day all time</span></span>' +
+        '<span class="sp">' + spark(ser[p.name], colorOf[p.name], partial) + '</span>' +
+        '<span class="num rv"><b>' + money(o.rev) + '</b></span><span class="num un">' + o.units + '</span>' +
+        '<span class="shr"><span class="share"><i style="width:' + sh.toFixed(0) + '%"></i></span>' + sh.toFixed(0) + '%</span><span class="num ch">' + ch + '</span>' +
+        '<span class="meta">' + o.units + ' units · ' + sh.toFixed(0) + '% of sales' + (ch ? ' · ' + ch : '') + '</span></div>';
+    }).join('') : '<div class="empty">no sales in this period.</div>';
+  }
+
+  // ---------- where sales come from: ranked bars ----------
+  function dimOf(s) { return S.dim === 'store' ? s.store : S.dim === 'source' ? (s.source || 'not tracked') : countryName(s.country); }
+  function dims(rows) {
+    var by = {}; rows.forEach(function (s) { var k = dimOf(s); by[k] = add(by[k] || agg(), s); });
+    var keys = Object.keys(by).sort(function (p, q) { return by[q].rev - by[p].rev; }), total = rows.reduce(function (t, s) { return t + s.net; }, 0) || 1;
+    if (keys.length > 8) { var rest = agg(); keys.slice(7).forEach(function (k) { var o = by[k]; rest.rev += o.rev; Object.assign(rest.ord, o.ord); }); by['other (' + (keys.length - 7) + ')'] = rest; keys = keys.slice(0, 7).concat(['other (' + (keys.length - 7) + ')']); }
+    var max = keys.length ? Math.max.apply(null, keys.map(function (k) { return by[k].rev; })) || 1 : 1;
+    $('r-dims').innerHTML = keys.length ? keys.map(function (k) {
+      return '<div class="drow"><span class="nm" title="' + esc(k) + '">' + esc(k) + '</span><span class="bar2"><i style="width:' + (by[k].rev / max * 100).toFixed(1) + '%"></i></span><span class="num">' + money(by[k].rev) + '</span><span class="pc">' + (by[k].rev / total * 100).toFixed(0) + '%</span></div>';
+    }).join('') : '<div class="empty">no sales in this period.</div>';
   }
 
   function months(r) {
     var by = {};
-    rowsIn(r).forEach(function (s) { var m = s.day.slice(0, 7); by[m] = by[m] || { units: 0, rev: 0, refunds: 0, orders: {} }; by[m].units += s.qty; by[m].rev += s.net; by[m].refunds += s.refunded || 0; by[m].orders[s.order] = 1; });
+    rowsIn(r).forEach(function (s) { var m = s.day.slice(0, 7); by[m] = add(by[m] || agg(), s); });
     var keys = Object.keys(by).sort().reverse(), max = Math.max.apply(null, keys.map(function (k) { return by[k].rev; }).concat([1]));
     var rf = keys.some(function (k) { return by[k].refunds; }), cur = today().slice(0, 7);
     $('r-months').innerHTML = '<thead><tr><th>month</th><th>orders</th><th>units</th><th>revenue</th>' + (rf ? '<th>refunds</th>' : '') + '</tr></thead><tbody>' + (keys.length ? keys.map(function (k) {
-      return '<tr><td>' + label(k, 'month', true) + (k === cur ? ' <span class="muted">so far</span>' : '') + '</td><td>' + Object.keys(by[k].orders).length + '</td><td>' + by[k].units + '</td><td><span class="share"><i style="width:' + (by[k].rev / max * 100).toFixed(0) + '%"></i></span>' + money(by[k].rev) + '</td>' + (rf ? '<td>' + money(by[k].refunds) + '</td>' : '') + '</tr>';
+      return '<tr><td>' + label(k, 'month', true) + (k === cur ? ' <span class="muted">so far</span>' : '') + '</td><td>' + Object.keys(by[k].ord).length + '</td><td>' + by[k].units + '</td><td><span class="share"><i style="width:' + (by[k].rev / max * 100).toFixed(0) + '%"></i></span>' + money(by[k].rev) + '</td>' + (rf ? '<td>' + money(by[k].refunds) + '</td>' : '') + '</tr>';
     }).join('') : '<tr><td colspan="5" class="muted">no sales in this period</td></tr>') + '</tbody>';
   }
 
@@ -329,30 +310,25 @@
   }
 
   // ---------- controls ----------
-  $('r-period').addEventListener('change', function () {
-    S.period = this.value; S.group = null; store('period', S.period);
-    if (S.period === 'custom') { var t = today(); $('r-from').value = S.from = S.from || addDays(t, -29); $('r-to').value = S.to = S.to || t; }
-    render();
+  var setPeriod = function (v) { S.period = v; S.group = null; store('period', v); render(); };
+  $('r-period').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setPeriod(b.dataset.v); });
+  $('r-more').addEventListener('change', function () {
+    if (!this.value) return;
+    if (this.value === 'custom' && !S.from) { var t = today(); S.from = addDays(t, -29); S.to = t; }
+    setPeriod(this.value);
   });
   ['r-from', 'r-to'].forEach(function (id) { $(id).addEventListener('change', function () { S[id === 'r-from' ? 'from' : 'to'] = this.value; S.group = null; render(); }); });
-  var seg = function (id, fn) { $(id).addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { fn(b.dataset.v); render(); } }); };
-  seg('r-group', function (v) { S.group = v; });
-  seg('r-metric', function (v) { S.metric = v; store('metric', v); });
-  seg('r-chart', function (v) { S.chart = v; store('chart', v); });
-  seg('r-dim', function (v) { S.dim = v; S.sort = null; });
+  $('r-group').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.group = b.dataset.v; render(); } });
+  $('r-dim').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.dim = b.dataset.v; store('dim', S.dim); render(); } });
+  $('r-kpis').addEventListener('click', function (e) { var b = e.target.closest('.kpi-b'); if (b) { S.metric = b.dataset.m; store('metric', S.metric); render(); } });
   $('r-store').addEventListener('change', function () { S.store = this.value; render(); });
-  $('r-legend').addEventListener('click', function (e) {
-    var b = e.target.closest('.lg'); if (!b) return;
-    if (b.dataset.n === '*') S.hidden = {}; else if (S.hidden[b.dataset.n]) delete S.hidden[b.dataset.n]; else S.hidden[b.dataset.n] = true;
-    store('hidden', JSON.stringify(S.hidden)); render();
-  });
-  $('r-table').addEventListener('click', function (e) {
-    var th = e.target.closest('th'); if (!th) return;
-    S.sort = S.sort && S.sort.k === th.dataset.k ? { k: th.dataset.k, d: -S.sort.d } : { k: th.dataset.k, d: th.dataset.k === 'name' || th.dataset.k === 'first' ? 1 : -1 }; render();
-  });
+  var focus = function (n) { S.focus = S.focus === n ? '' : n; store('focus', S.focus); render(); };
+  $('r-products').addEventListener('click', function (e) { var row = e.target.closest('.prow[data-n]'); if (row) focus(row.dataset.n); });
+  $('r-products').addEventListener('keydown', function (e) { var row = e.target.closest('.prow[data-n]'); if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); focus(row.dataset.n); } });
+  $('r-focus').addEventListener('click', function (e) { if (e.target.closest('#r-unfocus')) focus(S.focus); });
   $('r-reload').addEventListener('click', function () { load(true); });
   $('r-csv').addEventListener('click', csv);
-  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(render, 150); });
+  var rt, lastW = 0; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (innerWidth !== lastW) { lastW = innerWidth; render(); } }, 150); });
 
   // ---------- tabs ----------
   var tab = store('tab') || 'reports', opsLoaded = false;
