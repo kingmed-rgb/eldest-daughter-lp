@@ -115,17 +115,22 @@
       return { name: n, first: first[n], allTime: tot[n] };
     });
     if (S.focus && !tot[S.focus]) S.focus = '';
-    var sel = $('r-store'), cur = S.store;
-    sel.innerHTML = '<option value="">all stores</option>' + Object.keys(stores).sort().map(function (k) { return '<option' + (k === cur ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('');
+    var sel = $('r-store'), cur = S.store, opt = function (v, t) { return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; };
+    // "stripe · this account" = everything read live from the current Stripe account (both sites), to compare with the Stripe dashboard
+    var live = Object.keys(stores).filter(function (k) { return S.data.sales.some(function (s) { return s.store === k && isLive(s); }); }).sort();
+    var past = Object.keys(stores).filter(function (k) { return live.indexOf(k) < 0; }).sort();
+    sel.innerHTML = opt('', 'all stores') + opt('acct:live', 'stripe · this account') + live.map(function (k) { return opt(k, '  ' + k); }).join('') + past.map(function (k) { return opt(k, k); }).join('');
   }
 
   // ---------- numbers ----------
   // rows in a date range, store filter applied; the product focus is applied unless noFocus
   function rowsIn(r, noFocus) {
     return S.data.sales.filter(function (s) {
-      return s.day >= r[0] && s.day <= r[1] && (!S.store || s.store === S.store) && (noFocus || !S.focus || s.name === S.focus);
+      return s.day >= r[0] && s.day <= r[1] && (!S.store || (S.store === 'acct:live' ? isLive(s) : s.store === S.store)) && (noFocus || !S.focus || s.name === S.focus);
     });
   }
+  // history rows (old stores, other platforms) are marked past by the server; everything else is read live from this Stripe account
+  function isLive(s) { return !s.past; }
   function agg() { return { rev: 0, net: 0, fees: 0, units: 0, refunds: 0, ord: {}, by: {}, m: 0 }; }
   function add(o, s) { o.rev += s.amount; o.net += s.net; o.fees += s.fee || 0; o.units += s.qty; o.refunds += s.refunded || 0; o.ord[s.order] = 1; o.m += val(s); o.by[s.name] = (o.by[s.name] || 0) + val(s); return o; }
   function sum(rows) { var o = agg(); rows.forEach(function (s) { add(o, s); }); return o; }

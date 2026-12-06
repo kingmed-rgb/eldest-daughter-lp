@@ -112,7 +112,7 @@ module.exports = async (req, res) => {
     (HISTORY.sales || []).forEach((h) => {
       if (Date.parse(h.when) / 1000 < from) return;
       sales.push({ when: h.when, order: 'h' + h.when.replace(/\D/g, '').slice(-10), product: h.product, qty: h.qty || 1, amount: h.amount, refunded: h.refunded || 0, fee: h.fee || 0,
-        currency: 'USD', store: h.store, source: h.source || 'not tracked', campaign: '', country: h.country || '' });
+        currency: 'USD', store: h.store, source: h.source || 'not tracked', campaign: '', country: h.country || '', past: true }); // not from the live Stripe account
     });
     sales.sort((a, b) => (a.when < b.when ? -1 : 1));
     const body = { generated: new Date().toISOString(), from: fromDay, tz, complete: sessions.complete && charges.complete, sales };
