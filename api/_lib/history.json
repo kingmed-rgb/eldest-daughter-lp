@@ -122,6 +122,646 @@
    "refunded": 0
   },
   {
+   "when": "2026-02-26T03:45:20Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "CR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-26T04:17:31Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-26T04:30:00Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 4.0
+  },
+  {
+   "when": "2026-02-26T15:07:40Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "AR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-26T17:28:16Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-26T17:49:19Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "GT",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-26T18:01:28Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "GT",
+   "source": "",
+   "refunded": 4.0
+  },
+  {
+   "when": "2026-02-26T22:50:22Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-26T22:51:14Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-26T23:50:36Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "BR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T04:03:32Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T05:08:09Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "EC",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T05:15:21Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T07:58:44Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "HN",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T09:49:23Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T09:53:12Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T14:28:10Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T15:25:01Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "GT",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T18:58:06Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "EC",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T19:38:40Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "PY",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T19:43:53Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T20:31:17Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "EC",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T20:44:32Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "VE",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T21:02:17Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "AR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T21:36:03Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T21:59:48Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T22:00:17Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-27T22:50:40Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-28T00:30:21Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-28T00:45:20Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "SV",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-28T01:51:54Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-28T02:16:44Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "SV",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-28T02:48:20Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CO",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-28T03:45:02Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "AR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-28T04:10:18Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "GT",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-28T04:22:16Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "NI",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-28T04:42:57Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-28T16:40:37Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-28T17:04:38Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "AR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-28T17:06:01Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CO",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-28T19:08:52Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "ES",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-28T21:22:42Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-02-28T22:43:41Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-01T00:48:05Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "PE",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-01T02:43:59Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "PA",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-01T03:34:08Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-01T16:05:30Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "ES",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-01T16:21:10Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-02T02:45:17Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-02T02:48:09Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-02T23:28:26Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-03T00:59:04Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "ES",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-03T04:14:09Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-03T04:48:55Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-03T05:31:49Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-03T07:10:39Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-03T20:15:16Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-04T00:44:36Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "PR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-04T00:51:25Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-04T02:26:54Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-04T02:30:11Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-04T03:15:56Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CO",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-04T05:23:22Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-04T05:27:03Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "AR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
    "when": "2026-03-04T22:27:39Z",
    "product": "The Eldest Daughter Workbook (ebook)",
    "store": "gumroad",
@@ -130,6 +770,396 @@
    "country": "United States",
    "source": "gumroad",
    "refunded": 0
+  },
+  {
+   "when": "2026-03-05T01:32:28Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-05T08:31:13Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-05T17:49:48Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "PY",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-05T20:07:59Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-05T20:34:24Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "PE",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-06T02:42:17Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CO",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-06T03:19:47Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-06T18:19:28Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CO",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-06T20:55:12Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CO",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-07T04:38:14Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-08T05:05:39Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "BR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-09T00:43:31Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CO",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-09T01:17:46Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-09T01:48:05Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-09T14:24:55Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "BO",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-10T04:39:40Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-10T06:11:07Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-10T10:44:25Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-10T22:10:16Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-11T03:06:42Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-11T04:27:17Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-11T17:35:03Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-11T21:38:24Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-11T23:39:17Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-12T01:49:02Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-14T21:03:26Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "PR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-14T21:09:40Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-16T05:09:36Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "AR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-16T21:22:54Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-17T07:54:37Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-18T02:48:11Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-18T19:01:30Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-19T03:34:16Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-21T18:29:43Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "ES",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-21T22:16:05Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "AR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-22T00:59:47Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "AR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-22T14:24:04Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-23T21:36:57Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-24T19:42:47Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
   },
   {
    "when": "2026-03-26T23:29:08Z",
@@ -142,6 +1172,196 @@
    "refunded": 0
   },
   {
+   "when": "2026-03-27T23:23:10Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-28T02:45:22Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-03-30T02:22:25Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-01T01:13:26Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "BO",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-04T19:19:08Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "ES",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-04T23:09:53Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-05T18:44:13Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "UY",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-06T02:06:30Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-06T06:24:01Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "BR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-07T19:58:42Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-09T00:46:52Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-09T19:39:41Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-12T19:12:03Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-17T15:19:01Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CO",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-19T21:49:45Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-19T23:19:27Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "PE",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-20T06:51:33Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-20T23:30:06Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "AR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-21T14:48:30Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "AR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
    "when": "2026-04-23T00:20:04Z",
    "product": "The Eldest Daughter Workbook (ebook)",
    "store": "gumroad",
@@ -150,6 +1370,136 @@
    "country": "United States",
    "source": "tiktok",
    "refunded": 0
+  },
+  {
+   "when": "2026-04-23T16:13:46Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-24T03:07:21Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-24T03:39:58Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-24T04:02:35Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-24T04:46:31Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-24T06:32:35Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-24T15:01:10Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-24T18:10:11Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CA",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-24T19:27:44Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-24T23:13:06Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-25T08:24:15Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "IE",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-25T17:11:04Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-25T22:24:30Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "ZA",
+   "source": "",
+   "refunded": 0.0
   },
   {
    "when": "2026-04-25T22:32:39Z",
@@ -162,6 +1512,186 @@
    "refunded": 0
   },
   {
+   "when": "2026-04-25T22:44:21Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "GB",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-26T02:02:14Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-26T08:55:47Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "FI",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-26T11:46:13Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MY",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-26T15:31:21Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-26T19:26:38Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "GB",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-26T19:51:32Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-26T23:07:18Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "SG",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-27T05:35:32Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-27T08:44:37Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "GB",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-27T10:36:34Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "IE",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-27T10:57:39Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "AU",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-27T14:17:24Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MY",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-27T18:35:26Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "PE",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-27T21:56:48Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-27T23:06:18Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "AU",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-28T02:00:50Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "AU",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-28T07:47:24Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "GB",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
    "when": "2026-04-28T13:39:43Z",
    "product": "The Eldest Daughter Workbook (ebook)",
    "store": "gumroad",
@@ -170,6 +1700,556 @@
    "country": "Canada",
    "source": "gumroad",
    "refunded": 0
+  },
+  {
+   "when": "2026-04-28T22:24:36Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CO",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-29T02:14:49Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-29T15:01:49Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "AU",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-29T20:20:41Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-29T20:28:06Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "NL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-29T21:36:25Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "GB",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-30T00:04:42Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-04-30T22:25:10Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-01T04:21:37Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-01T08:11:35Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "AU",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-01T16:54:41Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "GB",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-02T06:25:53Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-02T20:56:28Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "CA",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-03T23:04:28Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "DE",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-04T02:24:27Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-04T02:25:29Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-04T17:20:37Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-04T23:50:11Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "NL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-05T02:13:44Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-05T07:08:14Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-05T09:07:51Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "ZA",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-06T04:19:44Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-06T05:32:35Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-06T09:49:59Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "GB",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-08T06:20:10Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-08T14:51:47Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "SG",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-08T23:59:48Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-09T17:32:10Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-09T19:14:19Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "SA",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-11T07:02:36Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "PH",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-11T15:53:21Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-11T17:39:56Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-15T06:42:31Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-15T19:13:03Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-16T02:34:45Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-16T06:43:47Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "MY",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-17T10:49:22Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "ES",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-19T21:06:28Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-20T07:41:57Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-20T07:43:52Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-20T13:40:54Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-21T05:21:15Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-22T13:33:04Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-22T17:56:57Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-23T13:17:43Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "IL",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-27T05:39:45Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-27T14:54:09Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-28T16:30:22Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-28T22:35:59Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-29T00:44:20Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-29T01:29:19Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-30T00:36:12Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CO",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-30T01:09:23Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "CR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-30T19:30:16Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-30T20:16:35Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
   },
   {
    "when": "2026-05-31T12:06:01Z",
@@ -182,6 +2262,46 @@
    "refunded": 0
   },
   {
+   "when": "2026-05-31T20:07:30Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "AT",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-05-31T23:19:40Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "FR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-01T00:21:47Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-01T14:09:33Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
    "when": "2026-06-01T19:29:34Z",
    "product": "The Eldest Daughter Workbook (ebook)",
    "store": "gumroad",
@@ -190,6 +2310,166 @@
    "country": "Denmark",
    "source": "instagram",
    "refunded": 0
+  },
+  {
+   "when": "2026-06-02T00:33:18Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-02T04:36:16Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-03T03:26:58Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "SA",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-03T21:33:34Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "ES",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-04T07:56:10Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "PH",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-05T20:16:39Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "ES",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-06T01:15:06Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "GB",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-07T08:06:38Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-09T03:20:04Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-09T06:22:41Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-10T16:33:36Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 9.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-10T21:38:46Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 12.0,
+   "qty": 1,
+   "country": "NO",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-10T23:19:48Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-11T00:18:23Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 12.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-11T15:22:14Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 12.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-11T16:18:48Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
   },
   {
    "when": "2026-06-13T01:09:36Z",
@@ -202,6 +2482,106 @@
    "refunded": 0
   },
   {
+   "when": "2026-06-14T01:09:00Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 12.0,
+   "qty": 1,
+   "country": "NO",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-14T01:26:22Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 12.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-14T03:57:06Z",
+   "product": "The Eldest Daughter Healing Bundle",
+   "store": "old stripe",
+   "amount": 12.0,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-17T10:04:04Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "DE",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-19T00:59:42Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "PA",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-20T02:00:10Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-21T04:34:49Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "AR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-06-21T15:00:44Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-07-07T16:59:51Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-07-16T04:36:33Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
    "when": "2026-08-13T20:57:46Z",
    "product": "The Eldest Daughter Workbook (ebook)",
    "store": "gumroad",
@@ -212,6 +2592,56 @@
    "refunded": 0
   },
   {
+   "when": "2026-08-15T02:58:53Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-08-19T23:16:59Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-08-20T02:35:51Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "UY",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-08-22T12:45:31Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "FR",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-08-27T22:17:47Z",
+   "product": "Síndrome de la Hija Mayor (eBook)",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "MX",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
    "when": "2026-09-16T08:42:39Z",
    "product": "The Eldest Daughter Workbook (ebook)",
    "store": "gumroad",
@@ -220,6 +2650,26 @@
    "country": "Australia",
    "source": "google",
    "refunded": 0
+  },
+  {
+   "when": "2026-11-23T20:30:50Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
+  },
+  {
+   "when": "2026-11-23T23:02:42Z",
+   "product": "The Youngest Daughter Workbook",
+   "store": "old stripe",
+   "amount": 4.99,
+   "qty": 1,
+   "country": "US",
+   "source": "",
+   "refunded": 0.0
   }
  ]
 }

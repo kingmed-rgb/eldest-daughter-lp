@@ -12,8 +12,9 @@
   // Checked in order; the first match wins. Anything that matches nothing keeps its own name (new products, tests).
   var EBOOK = 'The Eldest Daughter Workbook — ebook', AUDIO = 'The Eldest Daughter Workbook — audiobook', PAPER = 'The Eldest Daughter Workbook — paperback',
     POEMS = 'Dear Angry Eldest Daughter — poems (add-on)', JOURNAL = 'The Eldest Daughter Journal (add-on)', SINDROME = 'Síndrome de la hija mayor — ebook',
-    POEMAS = 'Querida hija mayor enojada — poemas (add-on)', DIARIO = 'El diario de la hija mayor (add-on)';
+    POEMAS = 'Querida hija mayor enojada — poemas (add-on)', DIARIO = 'El diario de la hija mayor (add-on)', YOUNGEST = 'The Youngest Daughter Workbook';
   var PRODUCTS = [
+    [/youngest daughter/, YOUNGEST],
     [/hija mayor enojada|poemas/, POEMAS],
     [/diario de la hija/, DIARIO],
     [/sindrome|hija mayor/, SINDROME],
@@ -25,7 +26,7 @@
     [/eldest daughter workbook/, EBOOK],
   ];
   // Fixed order on the page (and fixed colours); a new product goes after these, in order of its first sale.
-  var ORDER = [EBOOK, AUDIO, PAPER, POEMS, JOURNAL, SINDROME, POEMAS, DIARIO];
+  var ORDER = [EBOOK, AUDIO, PAPER, POEMS, JOURNAL, SINDROME, POEMAS, DIARIO, YOUNGEST];
   var short = function (n) {
     var k = String(n).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/™|®/g, '');
     for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i][0].test(k)) return PRODUCTS[i][1];
@@ -328,16 +329,6 @@
   $('r-csv').addEventListener('click', csv);
   var rt, lastW = 0; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (innerWidth !== lastW) { lastW = innerWidth; render(); } }, 150); });
 
-  // ---------- tabs ----------
-  var tab = store('tab') || 'reports', opsLoaded = false;
-  function show(t) {
-    tab = t; store('tab', t);
-    document.querySelectorAll('.tab').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === t); });
-    $('reports').hidden = t !== 'reports'; $('ops').hidden = t !== 'ops';
-    if (t === 'ops' && !opsLoaded) { opsLoaded = true; window.hqLoadOps(); }
-    if (t === 'reports') { if (S.data) render(); else load(); }
-  }
-  document.querySelectorAll('.tab').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.tab); }); });
-  window.hqStart = function () { opsLoaded = false; S.data = null; show(tab); };
+  window.hqStart = function () { S.data = null; load(); };
   window.hqStart();
 })();
