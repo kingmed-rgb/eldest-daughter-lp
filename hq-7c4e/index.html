@@ -35,7 +35,7 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
 .small { font-size:13px; color:var(--muted); word-break:break-word; }
 .btn { display:inline-block; margin-top:6px; padding:7px 12px; border-radius:8px; background:var(--wine); color:#fff; text-decoration:none; font-size:13px; border:0; cursor:pointer; }
 .btn.ghost { background:transparent; color:var(--wine); border:1px solid var(--wine); }
-.two { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); }
+.two { display:grid; align-items:stretch; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); }
 .srcrow { display:grid; grid-template-columns:110px 1fr 70px; gap:8px; align-items:center; padding:5px 0; font-size:14px; }
 .srcbar { height:10px; background:var(--rose); border-radius:99px; overflow:hidden; } .srcbar i { display:block; height:100%; background:var(--wine); }
 .spark { display:flex; align-items:flex-end; gap:2px; height:70px; margin:6px 0 4px; }
@@ -84,7 +84,13 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
 .share { display:inline-block; width:60px; height:8px; background:var(--rose); border-radius:99px; overflow:hidden; vertical-align:middle; margin-right:6px; }
 .share i { display:block; height:100%; background:var(--wine); }
 .sw { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
-.sales { max-height:420px; overflow:auto; }
+#r-months td:first-child { min-width:0; white-space:nowrap; }
+#r-months .share { width:36px; }
+#r-months td, #r-months th { padding-left:6px; padding-right:6px; }
+.sales-card { display:flex; flex-direction:column; }
+.sales { flex:1 1 0; min-height:320px; overflow:auto; }
+.status-row { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.link { border:0; background:none; color:var(--wine); font:inherit; font-size:13px; cursor:pointer; padding:2px 0; }
 .tag.new { background:#e3f1e8; color:var(--ok); }
 </style>
 </head>
@@ -120,9 +126,8 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
         <div class="ctl"><span>show</span><div class="seg" id="r-metric"><button data-v="rev">revenue</button><button data-v="units">units</button></div></div>
         <div class="ctl"><span>chart</span><div class="seg" id="r-chart"><button data-v="line">curves</button><button data-v="bar">stacked bars</button><button data-v="total">total</button></div></div>
         <label class="ctl"><span>store</span><select id="r-store"><option value="">all stores</option></select></label>
-        <button class="chip" id="r-reload" title="reload from Stripe">↻</button>
       </div>
-      <div class="muted" id="r-status">loading…</div>
+      <div class="status-row"><span class="muted" id="r-status">loading…</span><button class="link" id="r-reload" title="load the newest sales from Stripe">↻ refresh</button></div>
     </div>
 
     <div class="grid" id="r-kpis"></div>
@@ -142,7 +147,7 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
 
     <div class="two">
       <div class="card"><h2>by month</h2><div class="tbl-wrap"><table class="tbl" id="r-months"></table></div></div>
-      <div class="card"><div class="chart-head"><h2>sales</h2><button class="btn ghost" id="r-csv" style="margin:0">download csv</button></div><div id="r-sales" class="sales"></div></div>
+      <div class="card sales-card"><div class="chart-head"><h2>sales</h2><button class="btn ghost" id="r-csv" style="margin:0">download csv</button></div><div id="r-sales" class="sales"></div></div>
     </div>
   </section>
 

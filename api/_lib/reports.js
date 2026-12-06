@@ -4,7 +4,7 @@
 // The page does all grouping (period, day/week/month, product, site, source), so changing a filter needs no new request.
 // Products are read from each order's Stripe line items, so a new product or test sold through this Stripe
 // account shows up on its own. Sales made elsewhere (old stores, other platforms) come from _lib/history.json.
-const { OFFERS } = require('./catalog.js');
+const { OFFERS, languageOf } = require('./catalog.js');
 const HISTORY = require('./history.json');
 
 async function stripe(path) {
@@ -76,7 +76,7 @@ module.exports = async (req, res) => {
           amount: Math.round(l.amount * 100) / 100,
           refunded: Math.round(refunded * share * 100) / 100,
           currency: (s.currency || 'usd').toUpperCase(),
-          store: m.page === 'es' ? 'hijamayor.com' : (s.payment_link ? 'payment link' : 'eldestdaughtercore.com'),
+          store: languageOf(s) === 'es' ? 'hijamayor.com' : 'eldestdaughtercore.com', // old payment links too (their source says so)
           source: m.source || (s.payment_link ? 'payment link' : 'not tracked'),
           campaign: m.campaign || '',
           country: (cd.address || {}).country || '',
