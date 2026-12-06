@@ -1,5 +1,5 @@
 {
- "_note": "Sales made outside this Stripe account (old stores, tests on other platforms). Amounts in USD: amount paid, refunded, and the platform's fee, so the HQ can show net. Add rows here to include them in the HQ reports. No buyer names or emails.",
+ "_note": "Sales made outside this Stripe account (old stores, tests on other platforms). Amounts in USD: amount paid, refunded (lost disputes included, as Stripe counts them), and the platform's fee, so the HQ can show net. Add rows here to include them in the HQ reports. No buyer names or emails.",
  "sales": [
   {
    "when": "2025-10-01T15:14:13Z",
@@ -1428,8 +1428,9 @@
    "qty": 1,
    "country": "US",
    "source": "",
-   "refunded": 0.0,
-   "fee": 20.46
+   "refunded": 4.99,
+   "fee": 20.46,
+   "note": "lost dispute: Stripe took the payment back"
   },
   {
    "when": "2026-04-17T15:19:01Z",

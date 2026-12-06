@@ -37,8 +37,9 @@
   var OTHER = '#9a8b8e';
 
   // New York calendar days, like the rest of the HQ.
-  // Days follow the Stripe account's own time zone (sent with the data), so days and months match the Stripe dashboard.
-  var TZ = 'America/New_York';
+  // Days follow the time zone of the device you look from, like the Stripe dashboard does (it shows your own time,
+  // not the account setting), so a day or a month here holds the same sales as in Stripe.
+  var TZ = (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })() || 'America/New_York';
   var mkDay = function (tz) { return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }); };
   var dayFmt = mkDay(TZ);
   var dayKey = function (iso) { return dayFmt.format(new Date(iso)); };
@@ -98,7 +99,6 @@
     }).then(function (d) {
       if (d.error) throw new Error(d.error);
       $('gate').hidden = true; $('app').hidden = false;
-      if (d.tz) { try { dayFmt = mkDay(d.tz); TZ = d.tz; } catch (er) {} }
       // gross = what buyers paid (Stripe's gross volume); net = after refunds and fees (Stripe's net volume)
       d.sales.forEach(function (s) { s.day = dayKey(s.when); s.name = short(s.product); s.net = s.amount - (s.refunded || 0) - (s.fee || 0); });
       S.data = d; prepare(); render();
@@ -155,7 +155,7 @@
     syncControls(g);
 
     $('r-status').textContent = new Date(S.data.generated).toLocaleString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }) + (S.data.complete ? '' : ' · older sales cut off');
-    $('r-status').title = 'loaded from Stripe · days in ' + TZ + ', your Stripe time zone';
+    $('r-status').title = 'loaded from Stripe · days in ' + TZ + ' time, like your Stripe dashboard';
     $('r-unfocus').disabled = !S.focus;
 
     // the four tiles are also the chart's metric switch
