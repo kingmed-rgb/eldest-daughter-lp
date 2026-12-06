@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>eldest daughter core · hq</title>
+<title>product studio · hq</title>
 <style>
 :root { --bg:#FEF7EC; --card:#FFFCF6; --ink:#2B1218; --muted:#5E434A; --wine:#6B0F28; --deep:#4D0619; --line:#EBDCCD; --rose:#F2DED6; --ok:#2f7a4a; --bad:#a3203a; --warn:#a86a12; }
 * { box-sizing:border-box; }
@@ -44,11 +44,53 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
 #gate { max-width:360px; margin:15vh auto; text-align:center; }
 #gate input { width:100%; padding:12px; border:1px solid var(--line); border-radius:10px; font:inherit; margin:12px 0; background:#fff; }
 .err { color:var(--bad); font-size:14px; }
+[hidden] { display:none !important; }
+#r-kpis { grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); }
+.tabs { display:flex; gap:4px; background:var(--rose); padding:4px; border-radius:999px; }
+.tab { border:0; background:transparent; color:var(--deep); padding:7px 16px; border-radius:999px; font:inherit; font-size:14px; cursor:pointer; }
+.tab[aria-selected="true"] { background:var(--card); box-shadow:0 1px 2px rgba(43,18,24,.12); font-weight:600; }
+.controls { padding:12px 16px; }
+.ctl-row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:flex-end; margin-bottom:6px; }
+.ctl { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
+.ctl select, .ctl input { font:inherit; font-size:14px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:8px; padding:6px 8px; }
+.dates { display:flex; gap:6px; }
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff; }
+.seg { max-width:100%; overflow-x:auto; }
+.seg button { white-space:nowrap; border:0; background:transparent; font:inherit; font-size:14px; padding:6px 10px; color:var(--ink); cursor:pointer; border-left:1px solid var(--line); }
+.seg button:first-child { border-left:0; }
+.seg button[aria-pressed="true"] { background:var(--wine); color:#fff; }
+.kpi .d { font-size:12px; margin-top:2px; font-variant-numeric:tabular-nums; }
+.up { color:var(--ok); } .down { color:var(--bad); }
+.chart-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+.chart-head h2 { margin:0; }
+.legend { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.lg { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 10px 4px 8px; font:inherit; font-size:13px; color:var(--ink); cursor:pointer; }
+.lg i { width:10px; height:10px; border-radius:3px; display:inline-block; }
+.lg[aria-pressed="false"] { opacity:.45; } .lg[aria-pressed="false"] i { background:transparent !important; outline:1.5px solid var(--muted); }
+.chart { position:relative; }
+#r-svg { display:block; width:100%; height:auto; overflow:visible; }
+#r-svg text { font:12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill:var(--muted); font-variant-numeric:tabular-nums; }
+.tip { position:absolute; top:0; pointer-events:none; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 10px; font-size:13px; box-shadow:0 4px 14px rgba(43,18,24,.12); min-width:180px; z-index:2; }
+.tip b { display:block; margin-bottom:4px; color:var(--deep); }
+.tip .tr { display:flex; justify-content:space-between; gap:14px; font-variant-numeric:tabular-nums; }
+.tip .tr i { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:6px; }
+.tbl-wrap { overflow-x:auto; }
+.tbl { width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums; }
+.tbl th { text-align:right; font-weight:500; color:var(--muted); font-size:12px; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap; cursor:pointer; user-select:none; }
+.tbl th:first-child, .tbl td:first-child { text-align:left; }
+.tbl td { text-align:right; padding:8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+.tbl td:first-child { white-space:normal; min-width:160px; }
+.tbl tr.tot td { font-weight:600; border-bottom:0; }
+.share { display:inline-block; width:60px; height:8px; background:var(--rose); border-radius:99px; overflow:hidden; vertical-align:middle; margin-right:6px; }
+.share i { display:block; height:100%; background:var(--wine); }
+.sw { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+.sales { max-height:420px; overflow:auto; }
+.tag.new { background:#e3f1e8; color:var(--ok); }
 </style>
 </head>
 <body>
 <div id="gate" hidden>
-  <h1>eldest daughter core · hq</h1>
+  <h1>product studio · hq</h1>
   <p class="muted">enter your private key once on this device</p>
   <form id="gate-form"><input id="key" type="password" autocomplete="current-password" placeholder="private key"><button class="btn" type="submit">open</button></form>
   <p class="err" id="gate-err"></p>
@@ -56,7 +98,57 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
 
 <div class="wrap" id="app" hidden>
   <div class="top">
-    <div><h1>eldest daughter core · hq</h1><div class="muted" id="updated">loading…</div></div>
+    <div><h1>product studio · hq</h1><div class="muted">every product you sell, in one place</div></div>
+    <div class="tabs" role="tablist" aria-label="View">
+      <button class="tab" role="tab" data-tab="reports">reports</button><button class="tab" role="tab" data-tab="ops">live ops</button>
+    </div>
+  </div>
+
+  <section id="reports" hidden>
+    <div class="card controls">
+      <div class="ctl-row">
+        <label class="ctl"><span>period</span>
+          <select id="r-period">
+            <option value="today">today</option><option value="yesterday">yesterday</option>
+            <option value="7">last 7 days</option><option value="30">last 30 days</option><option value="90">last 90 days</option>
+            <option value="mtd">this month</option><option value="lm">last month</option>
+            <option value="ytd">this year</option><option value="ly">last year</option>
+            <option value="12m">last 12 months</option><option value="all">all time</option><option value="custom">custom…</option>
+          </select></label>
+        <label class="ctl" id="r-custom" hidden><span>from – to</span><span class="dates"><input type="date" id="r-from"> <input type="date" id="r-to"></span></label>
+        <div class="ctl"><span>group by</span><div class="seg" id="r-group"><button data-v="day">day</button><button data-v="week">week</button><button data-v="month">month</button></div></div>
+        <div class="ctl"><span>show</span><div class="seg" id="r-metric"><button data-v="rev">revenue</button><button data-v="units">units</button></div></div>
+        <div class="ctl"><span>chart</span><div class="seg" id="r-chart"><button data-v="line">curves</button><button data-v="bar">stacked bars</button><button data-v="total">total</button></div></div>
+        <label class="ctl"><span>store</span><select id="r-store"><option value="">all stores</option></select></label>
+        <button class="chip" id="r-reload" title="reload from Stripe">↻</button>
+      </div>
+      <div class="muted" id="r-status">loading…</div>
+    </div>
+
+    <div class="grid" id="r-kpis"></div>
+
+    <div class="card">
+      <div class="chart-head"><h2 id="r-chart-title">revenue</h2><span class="muted" id="r-chart-sub"></span></div>
+      <div class="legend" id="r-legend" aria-label="Products, click to show or hide"></div>
+      <div class="chart" id="r-chart-box"><svg id="r-svg" role="img" aria-label="Sales chart"></svg><div class="tip" id="r-tip" hidden></div></div>
+    </div>
+
+    <div class="card">
+      <div class="chart-head"><h2>breakdown</h2>
+        <div class="seg" id="r-dim"><button data-v="product">product</button><button data-v="store">store</button><button data-v="source">source</button><button data-v="country">country</button></div>
+      </div>
+      <div class="tbl-wrap"><table class="tbl" id="r-table"></table></div>
+    </div>
+
+    <div class="two">
+      <div class="card"><h2>by month</h2><div class="tbl-wrap"><table class="tbl" id="r-months"></table></div></div>
+      <div class="card"><div class="chart-head"><h2>sales</h2><button class="btn ghost" id="r-csv" style="margin:0">download csv</button></div><div id="r-sales" class="sales"></div></div>
+    </div>
+  </section>
+
+  <section id="ops" hidden>
+  <div class="top">
+    <div class="muted" id="updated">loading…</div>
     <div class="chips" role="group" aria-label="Time range">
       <button class="chip" data-d="1">today</button><button class="chip" data-d="7">7 days</button><button class="chip" data-d="30">30 days</button>
       <button class="chip" id="reload" title="refresh">↻</button>
@@ -76,6 +168,7 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
       <div class="card"><h2>paperbacks at lulu</h2><div id="print"></div></div>
     </div>
   </div>
+</section>
 </div>
 
 <script>
@@ -88,11 +181,12 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
   var ny = function (iso, withDay) { try { return new Date(iso).toLocaleString('en-US', { timeZone: 'America/New_York', month: withDay === false ? undefined : 'short', day: withDay === false ? undefined : 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return iso; } };
 
   function gate(msg) { $('app').hidden = true; $('gate').hidden = false; $('gate-err').textContent = msg || ''; }
-  $('gate-form').addEventListener('submit', function (e) { e.preventDefault(); key = $('key').value.trim(); try { localStorage.setItem(KEY_NAME, key); } catch (er) {} load(); });
+  $('gate-form').addEventListener('submit', function (e) { e.preventDefault(); key = $('key').value.trim(); try { localStorage.setItem(KEY_NAME, key); } catch (er) {} window.hqStart(); });
   document.querySelectorAll('.chip[data-d]').forEach(function (b) { b.addEventListener('click', function () { days = +b.dataset.d; try { localStorage.setItem('hq_days', days); } catch (e) {} load(); }); });
   $('reload').addEventListener('click', function () { load(); });
 
   function load() {
+    try { key = localStorage.getItem(KEY_NAME) || key; } catch (e) {}
     if (!key) return gate();
     document.querySelectorAll('.chip[data-d]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.d === days); });
     $('updated').textContent = 'loading live data…';
@@ -157,8 +251,10 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
         (j.tracking && j.tracking[0] ? '<a class="small" target="_blank" rel="noopener" href="' + esc(j.tracking[0]) + '">tracking</a>' : '') + '</div></div>';
     }).join('') : '<div class="empty">no paperback orders.</div>');
   }
-  load();
+  window.hqGate = gate;
+  window.hqLoadOps = load;
 })();
 </script>
+<script src="/hq-7c4e/reports.js"></script>
 </body>
 </html>

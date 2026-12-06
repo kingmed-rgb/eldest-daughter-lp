@@ -1,0 +1,225 @@
+{
+ "_note": "Sales made outside this Stripe account (old stores, tests on other platforms). Amounts in USD. Add rows here to include them in the HQ reports. No buyer names or emails.",
+ "sales": [
+  {
+   "when": "2025-10-01T15:14:13Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 9.99,
+   "qty": 1,
+   "country": "Tanzania",
+   "source": "direct",
+   "refunded": 0
+  },
+  {
+   "when": "2025-10-01T22:06:46Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 0.0,
+   "qty": 1,
+   "country": "Netherlands",
+   "source": "direct",
+   "refunded": 0
+  },
+  {
+   "when": "2025-10-02T11:57:20Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 9.99,
+   "qty": 1,
+   "country": "United States",
+   "source": "direct",
+   "refunded": 0
+  },
+  {
+   "when": "2025-10-02T23:29:44Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 5.0,
+   "qty": 1,
+   "country": "United States",
+   "source": "direct",
+   "refunded": 0
+  },
+  {
+   "when": "2025-10-06T00:02:06Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 10.0,
+   "qty": 1,
+   "country": "United States",
+   "source": "direct",
+   "refunded": 0
+  },
+  {
+   "when": "2025-10-07T17:31:47Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 5.0,
+   "qty": 1,
+   "country": "Singapore",
+   "source": "direct",
+   "refunded": 0
+  },
+  {
+   "when": "2025-10-09T05:31:30Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 10.0,
+   "qty": 1,
+   "country": "United Arab Emirates",
+   "source": "direct",
+   "refunded": 0
+  },
+  {
+   "when": "2025-10-11T19:53:32Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 10.0,
+   "qty": 1,
+   "country": "Maldives",
+   "source": "direct",
+   "refunded": 0
+  },
+  {
+   "when": "2025-10-15T12:27:23Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 10.64,
+   "qty": 1,
+   "country": "United States",
+   "source": "direct",
+   "refunded": 0
+  },
+  {
+   "when": "2025-10-23T21:44:24Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 8.99,
+   "qty": 1,
+   "country": "United States",
+   "source": "direct",
+   "refunded": 0
+  },
+  {
+   "when": "2026-01-28T20:47:42Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 8.99,
+   "qty": 1,
+   "country": "United States",
+   "source": "chatgpt",
+   "refunded": 0
+  },
+  {
+   "when": "2026-02-15T16:13:25Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 8.99,
+   "qty": 1,
+   "country": "Saudi Arabia",
+   "source": "direct",
+   "refunded": 0
+  },
+  {
+   "when": "2026-03-04T22:27:39Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 8.99,
+   "qty": 1,
+   "country": "United States",
+   "source": "gumroad",
+   "refunded": 0
+  },
+  {
+   "when": "2026-03-26T23:29:08Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 10.0,
+   "qty": 1,
+   "country": "Kenya",
+   "source": "google",
+   "refunded": 0
+  },
+  {
+   "when": "2026-04-23T00:20:04Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 10.34,
+   "qty": 1,
+   "country": "United States",
+   "source": "tiktok",
+   "refunded": 0
+  },
+  {
+   "when": "2026-04-25T22:32:39Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 8.99,
+   "qty": 1,
+   "country": "United States",
+   "source": "instagram",
+   "refunded": 0
+  },
+  {
+   "when": "2026-04-28T13:39:43Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 8.99,
+   "qty": 1,
+   "country": "Canada",
+   "source": "gumroad",
+   "refunded": 0
+  },
+  {
+   "when": "2026-05-31T12:06:01Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 8.99,
+   "qty": 1,
+   "country": "United States",
+   "source": "gumroad",
+   "refunded": 0
+  },
+  {
+   "when": "2026-06-01T19:29:34Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 8.99,
+   "qty": 1,
+   "country": "Denmark",
+   "source": "instagram",
+   "refunded": 0
+  },
+  {
+   "when": "2026-06-13T01:09:36Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 8.99,
+   "qty": 1,
+   "country": "Australia",
+   "source": "google",
+   "refunded": 0
+  },
+  {
+   "when": "2026-08-13T20:57:46Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 9.89,
+   "qty": 1,
+   "country": "United States",
+   "source": "tiktok",
+   "refunded": 0
+  },
+  {
+   "when": "2026-09-16T08:42:39Z",
+   "product": "The Eldest Daughter Workbook (ebook)",
+   "store": "gumroad",
+   "amount": 12.73,
+   "qty": 1,
+   "country": "Australia",
+   "source": "google",
+   "refunded": 0
+  }
+ ]
+}
