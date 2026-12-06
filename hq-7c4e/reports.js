@@ -142,7 +142,9 @@
     var pr = [addDays(r[0], -len), addDays(r[0], -1)];
     var rows = rowsIn(r), prev = rowsIn(pr);
     var a = sum(rows), b = sum(prev), hasPrev = Object.keys(b.ord).length > 0; // nothing sold before → nothing to compare
-    var B = bucketsOf(r, g), partial = r[1] === today();
+    // weeks and months always count in full: the chart starts at the first full bucket, not mid-month
+    var rc = g === 'month' ? [r[0].slice(0, 8) + '01', r[1]] : g === 'week' ? [weekOf(r[0]), r[1]] : r;
+    var B = bucketsOf(rc, g), partial = r[1] === today();
     syncControls(g);
 
     $('r-status').textContent = new Date(S.data.generated).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + (S.data.complete ? '' : ' · older sales cut off');
@@ -156,8 +158,9 @@
       return '<button class="kpi-b" data-m="' + m + '" aria-pressed="' + (S.metric === m) + '" title="' + esc(tip) + '"><div class="k">' + METRICS[m] + '</div><div class="v">' + (m === 'aov' && !cur ? '–' : fmtM(cur, m)) + '</div><div class="d">' + sub + '</div></button>';
     }).join('');
 
-    chart(r, g, B, rows, pr, hasPrev ? prev : null, partial, len, a);
-    productList(r, g, B, hasPrev, partial);
+    var lc = diffDays(rc[0], rc[1]) + 1, prc = [addDays(rc[0], -lc), addDays(rc[0], -1)];
+    chart(rc, g, B, rowsIn(rc), prc, hasPrev ? rowsIn(prc) : null, partial);
+    productList(r, g, B, hasPrev, partial, rc);
     dims(rows);
     months(r);
     salesList(rows);
@@ -171,7 +174,7 @@
   }
 
   // ---------- main chart: one series, columns, the period before as a dashed line ----------
-  function chart(r, g, B, rows, pr, prevRows, partial, len, a) {
+  function chart(r, g, B, rows, pr, prevRows, partial) {
     var svg = $('r-svg'), box = $('r-chart-box'), W = Math.max(300, box.clientWidth), H = W < 560 ? 240 : 300;
     var M = { l: 54, r: 8, t: 22, b: 28 }, iw = W - M.l - M.r, ih = H - M.t - M.b;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = '';
@@ -243,10 +246,11 @@
     return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="' + w + '" y1="' + (h - 0.5) + '" y2="' + (h - 0.5) + '" stroke="#EBDCCD"/>' +
       vals.map(function (v, i) { if (v <= 0) return ''; var bh = Math.max(1.5, v / max * (h - 2)); return '<rect x="' + (i * step).toFixed(2) + '" y="' + (h - bh).toFixed(2) + '" width="' + bw.toFixed(2) + '" height="' + bh.toFixed(2) + '" rx="1" fill="' + color + '"' + (partial && i === n - 1 && n > 1 ? ' opacity=".4"' : '') + '/>'; }).join('') + '</svg>';
   }
-  function productList(r, g, B, hasPrev, partial) {
+  function productList(r, g, B, hasPrev, partial, rc) {
     var len = diffDays(r[0], r[1]) + 1, pr = [addDays(r[0], -len), addDays(r[0], -1)];
     var rows = rowsIn(r, true), prev = rowsIn(pr, true), by = {}, pb = {}, ser = {};
-    rows.forEach(function (s) { by[s.name] = add(by[s.name] || agg(), s); ser[s.name] = ser[s.name] || B.list.map(function () { return 0; }); var i = B.idx[bucketOf(s.day, g)]; if (i != null) ser[s.name][i] += s.net; });
+    rows.forEach(function (s) { by[s.name] = add(by[s.name] || agg(), s); });
+    rowsIn(rc, true).forEach(function (s) { ser[s.name] = ser[s.name] || B.list.map(function () { return 0; }); var i = B.idx[bucketOf(s.day, g)]; if (i != null) ser[s.name][i] += s.net; });
     prev.forEach(function (s) { pb[s.name] = add(pb[s.name] || agg(), s); });
     var total = rows.reduce(function (t, s) { return t + s.net; }, 0) || 1, list = products, zeros = B.list.map(function () { return 0; });
     $('r-products').className = 'plist' + (S.focus ? ' focused' : '');
@@ -276,7 +280,7 @@
 
   function months(r) {
     var by = {};
-    rowsIn(r).forEach(function (s) { var m = s.day.slice(0, 7); by[m] = add(by[m] || agg(), s); });
+    rowsIn([r[0].slice(0, 8) + '01', r[1]]).forEach(function (s) { var m = s.day.slice(0, 7); by[m] = add(by[m] || agg(), s); }); // whole months
     var keys = Object.keys(by).sort().reverse(), max = Math.max.apply(null, keys.map(function (k) { return by[k].rev; }).concat([1]));
     var cur = today().slice(0, 7);
     $('r-months').innerHTML = '<thead><tr><th>month</th><th>orders</th><th>units</th><th>revenue</th><th>refunds</th></tr></thead><tbody>' + keys.map(function (k) {
