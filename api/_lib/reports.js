@@ -1,17 +1,12 @@
-// Private sales history for the owner's HQ reports (/hq-7c4e). Read-only. Locked with BACKFILL_TOKEN (x-key header).
-//   GET /api/reports?from=2025-01-01  -> every paid sale since that day, one row per product line, plus refunds.
+// Private sales history for the owner's HQ reports (/hq-7c4e). Read-only. Served by api/admin.js (same private key),
+// because the Hobby plan allows 12 endpoints and api/ already has 12.
+//   GET /api/admin?view=reports&from=2025-01-01  -> every paid sale since that day, one row per product line, plus refunds.
 // The page does all grouping (period, day/week/month, product, site, source), so changing a filter needs no new request.
 // Products are read from each order's Stripe line items, so a new product or test sold through this Stripe
 // account shows up on its own. Sales made elsewhere (old stores, other platforms) come from _lib/history.json.
-const crypto = require('crypto');
-const { OFFERS } = require('./_lib/catalog.js');
-const HISTORY = require('./_lib/history.json');
+const { OFFERS } = require('./catalog.js');
+const HISTORY = require('./history.json');
 
-function tokenOk(given) {
-  const want = (process.env.BACKFILL_TOKEN || '').trim();
-  if (!want || !given) return false;
-  return crypto.timingSafeEqual(crypto.createHash('sha256').update(String(given)).digest(), crypto.createHash('sha256').update(want).digest());
-}
 async function stripe(path) {
   const res = await fetch('https://api.stripe.com/v1/' + path, { headers: { Authorization: 'Bearer ' + (process.env.STRIPE_SECRET_KEY || '').trim() } });
   const data = await res.json();
@@ -40,10 +35,8 @@ function fallbackLines(s) {
 // Short cache per server instance: the page reloads often, Stripe history changes slowly.
 let cache = null;
 
+// The caller (api/admin.js) has already checked the private key.
 module.exports = async (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
-  res.setHeader('X-Robots-Tag', 'noindex');
-  if (!tokenOk(req.headers['x-key'])) return res.status(404).json({ error: 'not found' });
   const q = req.query || {};
   const fromDay = /^\d{4}-\d{2}-\d{2}$/.test(q.from || '') ? q.from : '2025-01-01';
   const from = Math.floor(Date.parse(fromDay + 'T00:00:00Z') / 1000);

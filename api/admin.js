@@ -1,8 +1,10 @@
 // Private live data for the owner's dashboard page (/hq-7c4e). Read-only. Locked with BACKFILL_TOKEN (sent as a header).
 //   GET /api/admin?days=7   -> goal, orders with source and items, failed payments, unfinished checkouts,
 //                              Instagram views, Lulu print jobs. Nothing is changed or sent.
+//   GET /api/admin?view=reports&from=2025-01-01 -> every paid sale per product line (HQ reports tab), see _lib/reports.js
 const crypto = require('crypto');
 const { lulu } = require('./_lib/lulu.js');
+const reports = require('./_lib/reports.js');
 
 const GOAL = 10000;
 // 2026 sales from the old Stripe account and Gumroad (uploaded exports, those stores no longer sell)
@@ -73,6 +75,7 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex');
   if (!tokenOk(req.headers['x-key'])) return res.status(404).json({ error: 'not found' });
+  if ((req.query || {}).view === 'reports') return reports(req, res);
   const days = Math.min(90, Math.max(1, parseInt((req.query || {}).days, 10) || 7));
   const now = Math.floor(Date.now() / 1000), since = now - days * 86400, jan1 = Math.floor(Date.UTC(new Date().getUTCFullYear(), 0, 1) / 1000);
   try {

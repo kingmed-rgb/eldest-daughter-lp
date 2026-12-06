@@ -1,5 +1,5 @@
 // HQ reports: every sale of every product, by period, grouped by day / week / month, as curves or stacked bars.
-// Data: /api/reports (one request; all grouping and filtering happens here, so switching a filter is instant).
+// Data: /api/admin?view=reports (one request; all grouping and filtering happens here, so switching a filter is instant).
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -72,7 +72,7 @@
     if (!key) return window.hqGate();
     if (loading) return; loading = true;
     $('r-status').textContent = fresh ? 'reloading from Stripe…' : 'loading every sale…';
-    fetch('/api/reports?from=2025-01-01' + (fresh ? '&fresh=1' : ''), { headers: { 'x-key': key } }).then(function (r) {
+    fetch('/api/admin?view=reports&from=2025-01-01' + (fresh ? '&fresh=1' : ''), { headers: { 'x-key': key } }).then(function (r) {
       if (r.status === 404) { try { localStorage.removeItem('hq_key'); } catch (e) {} window.hqGate('that key did not work'); throw 0; }
       return r.json();
     }).then(function (d) {
