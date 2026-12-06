@@ -10,21 +10,26 @@
 
   // One name per product: old payment links, Gumroad and the current checkout called the same thing differently.
   // Checked in order; the first match wins. Anything that matches nothing keeps its own name (new products, tests).
+  var EBOOK = 'The Eldest Daughter Workbook — ebook', AUDIO = 'The Eldest Daughter Workbook — audiobook', PAPER = 'The Eldest Daughter Workbook — paperback',
+    POEMS = 'Dear Angry Eldest Daughter — poems (add-on)', JOURNAL = 'The Eldest Daughter Journal (add-on)', SINDROME = 'Síndrome de la hija mayor — ebook',
+    POEMAS = 'Querida hija mayor enojada — poemas (add-on)', DIARIO = 'El diario de la hija mayor (add-on)';
   var PRODUCTS = [
-    [/hija mayor enojada|poemas/, 'poemas (es)'],
-    [/diario de la hija/, 'diario (es)'],
-    [/sindrome|hija mayor/, 'síndrome de la hija mayor (es)'],
-    [/healing bundle|poems ?& ?letters|workbook ?\+ ?poems/, 'workbook · old bundle'],
-    [/paperback|print/, 'workbook · paperback'],
-    [/audiobook/, 'workbook · audiobook'],
-    [/dear angry|\bpoems\b/, 'poems'],
-    [/journal/, 'journal'],
-    [/eldest daughter workbook/, 'workbook · ebook'],
+    [/hija mayor enojada|poemas/, POEMAS],
+    [/diario de la hija/, DIARIO],
+    [/sindrome|hija mayor/, SINDROME],
+    [/healing bundle|poems ?& ?letters|workbook ?\+ ?poems/, EBOOK], // old payment-link listing of the workbook
+    [/paperback|print/, PAPER],
+    [/audiobook/, AUDIO],
+    [/dear angry|\bpoems\b/, POEMS],
+    [/journal/, JOURNAL],
+    [/eldest daughter workbook/, EBOOK],
   ];
+  // Fixed order on the page (and fixed colours); a new product goes after these, in order of its first sale.
+  var ORDER = [EBOOK, AUDIO, PAPER, POEMS, JOURNAL, SINDROME, POEMAS, DIARIO];
   var short = function (n) {
     var k = String(n).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/™|®/g, '');
     for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i][0].test(k)) return PRODUCTS[i][1];
-    return String(n).toLowerCase();
+    return String(n);
   };
   // Fixed categorical order (validated palette); a product keeps its colour whatever the filters.
   var PALETTE = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2'];
@@ -50,7 +55,7 @@
 
   var S = {
     data: null, period: store('period') || '30', group: null, metric: store('metric') || 'rev',
-    dim: store('dim') || 'source', store: '', focus: store('focus') || '', from: '', to: '',
+    dim: store('dim') || 'source', store: '', focus: store('focus') || '', from: store('from') || '', to: store('to') || '',
   };
   if (S.metric === 'units' || S.metric === 'rev' || S.metric === 'orders' || S.metric === 'aov') {} else S.metric = 'rev';
   var products = [], colorOf = {}, WINE = '#6B0F28', GHOST = '#9a8b8e';
@@ -80,7 +85,7 @@
     var key = ''; try { key = localStorage.getItem('hq_key') || ''; } catch (e) {}
     if (!key) return window.hqGate();
     if (loading) return; loading = true;
-    $('r-status').textContent = fresh ? 'reloading from Stripe…' : 'loading every sale…';
+    $('r-status').textContent = '…';
     fetch('/api/admin?view=reports&from=2025-01-01' + (fresh ? '&fresh=1' : ''), { headers: { 'x-key': key } }).then(function (r) {
       if (r.status === 404) { try { localStorage.removeItem('hq_key'); } catch (e) {} window.hqGate('that key did not work'); throw 0; }
       return r.json();
@@ -89,14 +94,15 @@
       $('gate').hidden = true; $('app').hidden = false;
       d.sales.forEach(function (s) { s.day = dayKey(s.when); s.name = short(s.product); s.net = s.amount - (s.refunded || 0); });
       S.data = d; prepare(); render();
-    }).catch(function (e) { if (e) $('r-status').textContent = 'could not load: ' + (e.message || e); })
+    }).catch(function (e) { if (e) { $('r-status').textContent = '⚠ error'; $('r-status').title = 'could not load: ' + (e.message || e); $('gate').hidden = true; $('app').hidden = false; } })
       .then(function () { loading = false; });
   }
 
   function prepare() {
     var tot = {}, first = {}, stores = {};
     S.data.sales.forEach(function (s) { tot[s.name] = (tot[s.name] || 0) + s.net; if (!first[s.name] || s.day < first[s.name]) first[s.name] = s.day; stores[s.store] = 1; });
-    products = Object.keys(tot).sort(function (a, b) { return tot[b] - tot[a]; }).map(function (n, i) {
+    var rank = function (n) { var i = ORDER.indexOf(n); return i < 0 ? ORDER.length : i; };
+    products = Object.keys(tot).sort(function (a, b) { return rank(a) - rank(b) || (first[a] < first[b] ? -1 : first[a] > first[b] ? 1 : 0); }).map(function (n, i) {
       colorOf[n] = i < PALETTE.length ? PALETTE[i] : OTHER;
       return { name: n, first: first[n], allTime: tot[n] };
     });
@@ -138,16 +144,15 @@
     var B = bucketsOf(r, g), partial = r[1] === today();
     syncControls(g);
 
-    $('r-status').textContent = label(r[0], 'day', true) + ' – ' + label(r[1], 'day', true) + ' · ' + len + ' day' + (len === 1 ? '' : 's') +
-      (hasPrev ? ' · vs the ' + len + ' days before' : '') + ' · updated ' + new Date(S.data.generated).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' NY' +
-      (S.data.complete ? '' : ' · older sales cut off (too many to load)');
-    $('r-focus').innerHTML = S.focus ? '<button class="focus-chip" id="r-unfocus" title="show all products"><i style="background:' + colorOf[S.focus] + '"></i>' + esc(S.focus) + ' ✕</button>' : '';
+    $('r-status').textContent = new Date(S.data.generated).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + (S.data.complete ? '' : ' · older sales cut off');
+    $('r-status').title = 'loaded from Stripe at this time (New York)';
+    $('r-unfocus').disabled = !S.focus;
 
     // the four tiles are also the chart's metric switch
     $('r-kpis').innerHTML = ['rev', 'units', 'orders', 'aov'].map(function (m) {
-      var cur = mv(a, m), was = mv(b, m), sub = hasPrev ? change(cur, was) + (was ? ' <span class="muted">from ' + fmtM(was, m) + '</span>' : '') : '';
-      if (m === 'rev' && a.refunds) sub += (sub ? ' · ' : '') + '<span class="muted">' + money(a.refunds) + ' refunded</span>';
-      return '<button class="kpi-b" data-m="' + m + '" aria-pressed="' + (S.metric === m) + '"><div class="k">' + METRICS[m] + '</div><div class="v">' + (m === 'aov' && !cur ? '–' : fmtM(cur, m)) + '</div><div class="d">' + sub + '</div></button>';
+      var cur = mv(a, m), was = mv(b, m), sub = hasPrev ? change(cur, was) : '<span class="muted">—</span>';
+      var tip = hasPrev ? 'the ' + len + ' days before: ' + fmtM(was, m) : 'nothing sold in the ' + len + ' days before';
+      return '<button class="kpi-b" data-m="' + m + '" aria-pressed="' + (S.metric === m) + '" title="' + esc(tip) + '"><div class="k">' + METRICS[m] + '</div><div class="v">' + (m === 'aov' && !cur ? '–' : fmtM(cur, m)) + '</div><div class="d">' + sub + '</div></button>';
     }).join('');
 
     chart(r, g, B, rows, pr, hasPrev ? prev : null, partial, len, a);
@@ -161,8 +166,7 @@
     var press = function (id, v) { document.querySelectorAll('#' + id + ' button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === v); }); };
     press('r-period', CHIPS[S.period] ? S.period : ''); press('r-group', g); press('r-dim', S.dim);
     $('r-more').value = CHIPS[S.period] ? '' : S.period;
-    $('r-custom').hidden = S.period !== 'custom';
-    if (S.period === 'custom') { var r = range(); $('r-from').value = r[0]; $('r-to').value = r[1]; }
+    var r = range(); $('r-from').value = r[0]; $('r-to').value = r[1];
   }
 
   // ---------- main chart: one series, columns, the period before as a dashed line ----------
@@ -176,14 +180,8 @@
     var v = cur.map(function (o) { return mv(o); }), pv = was.map(function (o) { return mv(o); });
     var color = S.focus ? colorOf[S.focus] : WINE;
 
-    $('r-chart-title').textContent = METRICS[S.metric] + ' by ' + g + (S.focus ? ' · ' + S.focus : '');
+    $('r-chart-title').innerHTML = esc(METRICS[S.metric]) + (S.focus ? ' <span class="sw" style="background:' + color + ';margin:0 4px 0 6px"></span><span style="font-weight:400">' + esc(S.focus) + '</span>' : '');
     var best = -1; v.forEach(function (x, i) { if (x > 0 && (best < 0 || x > v[best])) best = i; });
-    var bits = [];
-    if (S.metric === 'rev') bits.push(len > 92 ? money(a.rev / (len / 30.44)) + ' a month on average' : money(a.rev / len) + ' a day on average');
-    if (best >= 0 && n > 1) bits.push('best ' + g + ': ' + label(B.list[best], g, true) + ', ' + fmtM(v[best]));
-    if (prevRows) bits.push('dashed line: the period before');
-    if (partial && n > 1) bits.push('faded: ' + (g === 'day' ? 'today' : 'this ' + g) + ' so far');
-    $('r-chart-sub').textContent = bits.join(' · ');
 
     var maxV = Math.max.apply(null, v.concat(prevRows ? pv : []).concat([0]));
     var ticks = niceTicks(maxV || 1), top = ticks[ticks.length - 1], step = iw / n;
@@ -198,7 +196,6 @@
     var every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 64))));
     B.list.forEach(function (bk, i) { if (!(i % every)) el('text', { x: x(i), y: H - 8, 'text-anchor': 'middle' }).textContent = label(bk, g); });
 
-    if (!rows.length) el('text', { x: M.l + iw / 2, y: M.t + ih / 2, 'text-anchor': 'middle' }).textContent = 'no sales in this period';
     var bw = Math.max(2, Math.min(46, step * 0.66));
     v.forEach(function (val, i) {
       if (val <= 0) return;
@@ -250,20 +247,18 @@
     var rows = rowsIn(r, true), prev = rowsIn(pr, true), by = {}, pb = {}, ser = {};
     rows.forEach(function (s) { by[s.name] = add(by[s.name] || agg(), s); ser[s.name] = ser[s.name] || B.list.map(function () { return 0; }); var i = B.idx[bucketOf(s.day, g)]; if (i != null) ser[s.name][i] += s.net; });
     prev.forEach(function (s) { pb[s.name] = add(pb[s.name] || agg(), s); });
-    var total = rows.reduce(function (t, s) { return t + s.net; }, 0) || 1, newCut = addDays(today(), -30);
-    var list = products.filter(function (p) { return by[p.name]; }).sort(function (p, q) { return by[q.name].rev - by[p.name].rev; });
+    var total = rows.reduce(function (t, s) { return t + s.net; }, 0) || 1, list = products, zeros = B.list.map(function () { return 0; });
     $('r-products').className = 'plist' + (S.focus ? ' focused' : '');
-    $('r-products').innerHTML = list.length ? '<div class="prow head"><span>product</span><span>by ' + g + '</span><span class="num">revenue</span><span class="num">units</span><span class="num">share</span><span class="num">' + (hasPrev ? 'change' : '') + '</span></div>' + list.map(function (p) {
-      var o = by[p.name], sh = o.rev / total * 100, was = (pb[p.name] || agg()).rev, live = Math.max(1, diffDays(p.first, today()) + 1);
-      var ch = hasPrev ? change(o.rev, was) : '';
-      return '<div class="prow' + (S.focus === p.name ? ' on' : '') + '" role="button" tabindex="0" data-n="' + esc(p.name) + '">' +
-        '<span class="nm"><b><span class="sw" style="background:' + colorOf[p.name] + '"></span>' + esc(p.name) + '</b>' + (p.first >= newCut ? ' <span class="tag new">new</span>' : '') +
-        '<span class="small">since ' + esc(label(p.first, 'day', true)) + ' · ' + money(p.allTime / live) + '/day all time</span></span>' +
-        '<span class="sp">' + spark(ser[p.name], colorOf[p.name], partial) + '</span>' +
-        '<span class="num rv"><b>' + money(o.rev) + '</b></span><span class="num un">' + o.units + '</span>' +
+    $('r-products').innerHTML = list.length ? '<div class="prow head"><span>product</span><span>by ' + g + '</span><span class="num">revenue</span><span class="num">units</span><span class="num">share</span><span class="num">change</span></div>' + list.map(function (p) {
+      var o = by[p.name] || agg(), sh = o.rev / total * 100, was = (pb[p.name] || agg()).rev;
+      var ch = hasPrev && (o.rev || was) ? change(o.rev, was) : '<span class="muted">—</span>';
+      return '<div class="prow' + (S.focus === p.name ? ' on' : '') + '" role="button" tabindex="0" data-n="' + esc(p.name) + '" title="' + esc(p.name) + '">' +
+        '<span class="nm"><span class="sw" style="background:' + colorOf[p.name] + '"></span>' + esc(p.name) + '</span>' +
+        '<span class="sp">' + spark(ser[p.name] || zeros, colorOf[p.name], partial) + '</span>' +
+        '<span class="num rv' + (o.rev ? '' : ' mutedz') + '"><b>' + money(o.rev) + '</b></span><span class="num un">' + o.units + '</span>' +
         '<span class="shr"><span class="share"><i style="width:' + sh.toFixed(0) + '%"></i></span>' + sh.toFixed(0) + '%</span><span class="num ch">' + ch + '</span>' +
-        '<span class="meta">' + o.units + ' units · ' + sh.toFixed(0) + '% of sales' + (ch ? ' · ' + ch : '') + '</span></div>';
-    }).join('') : '<div class="empty">no sales in this period.</div>';
+        '<span class="meta">' + o.units + ' · ' + sh.toFixed(0) + '% · ' + ch + '</span></div>';
+    }).join('') : '';
   }
 
   // ---------- where sales come from: ranked bars ----------
@@ -275,17 +270,17 @@
     var max = keys.length ? Math.max.apply(null, keys.map(function (k) { return by[k].rev; })) || 1 : 1;
     $('r-dims').innerHTML = keys.length ? keys.map(function (k) {
       return '<div class="drow"><span class="nm" title="' + esc(k) + '">' + esc(k) + '</span><span class="bar2"><i style="width:' + (by[k].rev / max * 100).toFixed(1) + '%"></i></span><span class="num">' + money(by[k].rev) + '</span><span class="pc">' + (by[k].rev / total * 100).toFixed(0) + '%</span></div>';
-    }).join('') : '<div class="empty">no sales in this period.</div>';
+    }).join('') : '';
   }
 
   function months(r) {
     var by = {};
     rowsIn(r).forEach(function (s) { var m = s.day.slice(0, 7); by[m] = add(by[m] || agg(), s); });
     var keys = Object.keys(by).sort().reverse(), max = Math.max.apply(null, keys.map(function (k) { return by[k].rev; }).concat([1]));
-    var rf = keys.some(function (k) { return by[k].refunds; }), cur = today().slice(0, 7);
-    $('r-months').innerHTML = '<thead><tr><th>month</th><th>orders</th><th>units</th><th>revenue</th>' + (rf ? '<th>refunds</th>' : '') + '</tr></thead><tbody>' + (keys.length ? keys.map(function (k) {
-      return '<tr><td>' + label(k, 'month', true) + (k === cur ? ' <span class="muted">so far</span>' : '') + '</td><td>' + Object.keys(by[k].ord).length + '</td><td>' + by[k].units + '</td><td><span class="share"><i style="width:' + (by[k].rev / max * 100).toFixed(0) + '%"></i></span>' + money(by[k].rev) + '</td>' + (rf ? '<td>' + money(by[k].refunds) + '</td>' : '') + '</tr>';
-    }).join('') : '<tr><td colspan="5" class="muted">no sales in this period</td></tr>') + '</tbody>';
+    var cur = today().slice(0, 7);
+    $('r-months').innerHTML = '<thead><tr><th>month</th><th>orders</th><th>units</th><th>revenue</th><th>refunds</th></tr></thead><tbody>' + keys.map(function (k) {
+      return '<tr' + (k === cur ? ' class="now" title="this month so far"' : '') + '><td>' + label(k, 'month', true) + '</td><td>' + Object.keys(by[k].ord).length + '</td><td>' + by[k].units + '</td><td><span class="share"><i style="width:' + (by[k].rev / max * 100).toFixed(0) + '%"></i></span>' + money(by[k].rev) + '</td><td>' + (by[k].refunds ? money(by[k].refunds) : '<span class="muted">—</span>') + '</td></tr>';
+    }).join('') + '</tbody>';
   }
 
   function salesList(rows) {
@@ -295,7 +290,7 @@
         '<div class="small">' + esc(new Date(s.when).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })) + ' · ' + esc(s.store) + (s.country ? ' · ' + esc(countryName(s.country)) : '') + '</div>' +
         '<span class="tag src">' + esc(s.source) + '</span>' + (s.campaign ? '<span class="tag">campaign ' + esc(s.campaign) + '</span>' : '') + (s.refunded ? '<span class="tag bad">refunded ' + money(s.refunded) + '</span>' : '') +
         '</div><div class="r amt">' + money(s.amount) + '</div></div>';
-    }).join('') + (list.length > cap ? '<div class="empty">showing the latest ' + cap + ' of ' + list.length + '. download the csv for all.</div>' : '') : '<div class="empty">no sales in this period.</div>';
+    }).join('') + (list.length > cap ? '<div class="empty">+ ' + (list.length - cap) + ' more in the csv</div>' : '') : '';
   }
 
   function csv() {
@@ -317,7 +312,10 @@
     if (this.value === 'custom' && !S.from) { var t = today(); S.from = addDays(t, -29); S.to = t; }
     setPeriod(this.value);
   });
-  ['r-from', 'r-to'].forEach(function (id) { $(id).addEventListener('change', function () { S[id === 'r-from' ? 'from' : 'to'] = this.value; S.group = null; render(); }); });
+  ['r-from', 'r-to'].forEach(function (id) { $(id).addEventListener('change', function () {
+    if (!this.value) return;
+    S.from = $('r-from').value; S.to = $('r-to').value; store('from', S.from); store('to', S.to); setPeriod('custom');
+  }); });
   $('r-group').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.group = b.dataset.v; render(); } });
   $('r-dim').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.dim = b.dataset.v; store('dim', S.dim); render(); } });
   $('r-kpis').addEventListener('click', function (e) { var b = e.target.closest('.kpi-b'); if (b) { S.metric = b.dataset.m; store('metric', S.metric); render(); } });
@@ -325,7 +323,7 @@
   var focus = function (n) { S.focus = S.focus === n ? '' : n; store('focus', S.focus); render(); };
   $('r-products').addEventListener('click', function (e) { var row = e.target.closest('.prow[data-n]'); if (row) focus(row.dataset.n); });
   $('r-products').addEventListener('keydown', function (e) { var row = e.target.closest('.prow[data-n]'); if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); focus(row.dataset.n); } });
-  $('r-focus').addEventListener('click', function (e) { if (e.target.closest('#r-unfocus')) focus(S.focus); });
+  $('r-unfocus').addEventListener('click', function () { if (S.focus) focus(S.focus); });
   $('r-reload').addEventListener('click', function () { load(true); });
   $('r-csv').addEventListener('click', csv);
   var rt, lastW = 0; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (innerWidth !== lastW) { lastW = innerWidth; render(); } }, 150); });

@@ -8,6 +8,7 @@
 <style>
 :root { --bg:#FEF7EC; --card:#FFFCF6; --ink:#2B1218; --muted:#5E434A; --wine:#6B0F28; --deep:#4D0619; --line:#EBDCCD; --rose:#F2DED6; --ok:#2f7a4a; --bad:#a3203a; --warn:#a86a12; }
 * { box-sizing:border-box; }
+html { overflow-y:scroll; scrollbar-gutter:stable; }
 body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 .wrap { max-width:980px; margin:0 auto; padding:20px max(16px, env(safe-area-inset-left)) 60px; }
 h1 { font:600 22px/1.2 Georgia, serif; color:var(--deep); margin:0; }
@@ -48,7 +49,7 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
 .tabs { display:flex; gap:4px; background:var(--rose); padding:4px; border-radius:999px; }
 .tab { border:0; background:transparent; color:var(--deep); padding:7px 16px; border-radius:999px; font:inherit; font-size:14px; cursor:pointer; }
 .tab[aria-selected="true"] { background:var(--card); box-shadow:0 1px 2px rgba(43,18,24,.12); font-weight:600; }
-.dates { display:flex; gap:6px; }
+.dates { display:flex; gap:6px; align-items:center; }
 .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff; }
 .seg { max-width:100%; overflow-x:auto; }
 .seg button { white-space:nowrap; border:0; background:transparent; font:inherit; font-size:14px; padding:6px 10px; color:var(--ink); cursor:pointer; border-left:1px solid var(--line); }
@@ -57,7 +58,16 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
 .kpi .d { font-size:12px; margin-top:2px; font-variant-numeric:tabular-nums; }
 .up { color:var(--ok); } .down { color:var(--bad); }
 .chart-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
-.chart-head h2 { margin:0; }
+.chart-head h2 { margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.chart-head .ttl { flex:1 1 200px; min-width:0; }
+.chart-head .rt { display:flex; align-items:center; gap:14px; }
+.legend { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); white-space:nowrap; }
+.legend .lb { width:10px; height:10px; border-radius:2px; background:var(--wine); }
+.legend .ld { width:16px; border-top:2px dashed #9a8b8e; }
+#r-months tr.now td { opacity:.55; }
+#r-reload { font-size:16px; line-height:1; }
+.upd { display:inline-flex; align-items:center; gap:6px; width:96px; justify-content:flex-end; }
+.upd #r-status { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; font-size:12px; }
 .chart { position:relative; }
 #r-svg { display:block; width:100%; height:auto; overflow:visible; }
 #r-svg text { font:12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill:var(--muted); font-variant-numeric:tabular-nums; }
@@ -79,17 +89,22 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
 #r-months .share { width:36px; }
 #r-months td, #r-months th { padding-left:6px; padding-right:6px; }
 .sales-card { display:flex; flex-direction:column; }
-.sales { max-height:460px; overflow:auto; }
+.sales { height:460px; overflow:auto; }
+#r-dims { height:262px; overflow:hidden; }
+.months-box { height:262px; overflow:auto; }
+.months-box thead th { position:sticky; top:0; background:var(--card); }
+.chart-head .all[disabled] { opacity:.35; cursor:default; }
 .status-row { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
 .link { border:0; background:none; color:var(--wine); font:inherit; font-size:13px; cursor:pointer; padding:2px 0; }
 .tag.new { background:#e3f1e8; color:var(--ok); }
-.fbar { padding:10px 14px; position:sticky; top:8px; z-index:5; box-shadow:0 6px 18px -12px rgba(43,18,24,.35); }
-@media (max-width:640px) { .fbar { position:static; box-shadow:none; } .fbar select { flex:1; } }
+.fbar { padding:10px 14px; }
+@media (max-width:640px) { .fbar select { flex:1; } .fbar .grow { display:none; } .fbar .dates { flex:1 1 100%; } .fbar .dates input { flex:1; min-width:0; } }
 .fbar-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
 .fbar select, .fbar input { font:inherit; font-size:14px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:8px; padding:6px 8px; }
 .fbar .seg button { padding:6px 12px; }
 .grow { flex:1; }
-.status-row { margin-top:8px; font-size:13px; }
+.status-row { margin-top:8px; font-size:13px; height:20px; flex-wrap:nowrap; }
+.status-row #r-status { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
 .status-r { display:inline-flex; gap:12px; align-items:center; }
 .focus-chip { display:inline-flex; align-items:center; gap:6px; border:0; border-radius:999px; padding:3px 10px; font:inherit; font-size:13px; background:var(--deep); color:#fff; cursor:pointer; }
 .focus-chip i { width:8px; height:8px; border-radius:2px; }
@@ -100,23 +115,27 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
 .kpi-b[aria-pressed="true"] { border-color:var(--wine); box-shadow:inset 0 3px 0 var(--wine); }
 .kpi-b .k { color:var(--muted); font-size:13px; }
 .kpi-b .v { font:600 26px/1.15 Georgia, serif; color:var(--deep); font-variant-numeric:tabular-nums; margin:2px 0; }
-.kpi-b .d { font-size:12px; font-variant-numeric:tabular-nums; min-height:16px; }
+.kpi-b .d { font-size:12px; font-variant-numeric:tabular-nums; height:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 @media (max-width:640px) { .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .kpi-b .v { font-size:22px; } }
 .plist { display:grid; }
-.prow { display:grid; grid-template-columns:minmax(0,1.6fr) 130px 92px 54px 120px 64px; gap:12px; align-items:center; padding:10px 8px; border-top:1px solid var(--line); cursor:pointer; border-radius:8px; font-variant-numeric:tabular-nums; }
+.prow { display:grid; grid-template-columns:minmax(0,1.6fr) 130px 92px 54px 120px 76px; gap:12px; align-items:center; padding:10px 8px; border-top:1px solid var(--line); cursor:pointer; border-radius:8px; font-variant-numeric:tabular-nums; }
 .prow.head { cursor:default; border-top:0; font-size:12px; color:var(--muted); padding-top:0; }
 .prow:not(.head):hover { background:#fbf1e6; }
 .prow.on { background:#f8e9e2; box-shadow:inset 3px 0 0 var(--wine); }
 .plist.focused .prow:not(.on):not(.head) { opacity:.5; }
-.prow .nm { min-width:0; }
+.prow .nm { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.prow:not(.head) { height:51px; }
+.prow > span { white-space:nowrap; }
+@media (max-width:640px) { .prow:not(.head) { height:102px; overflow:hidden; } .prow .meta { line-height:17px; height:17px; overflow:hidden; text-overflow:ellipsis; } }
 .prow .nm b { font-weight:500; }
-.prow .nm .small { display:block; font-size:12px; }
+.prow .num.mutedz { color:var(--muted); }
 .prow .num { text-align:right; }
 .prow .sp svg { display:block; width:130px; height:30px; }
 .prow .shr { display:flex; align-items:center; gap:6px; justify-content:flex-end; font-size:13px; color:var(--muted); }
 .prow .shr .share { margin:0; }
 @media (max-width:640px) {
-  .prow { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"nm rev" "sp sp" "meta meta"; row-gap:6px; }
+  .prow { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"nm nm" "sp rev" "meta meta"; row-gap:6px; column-gap:12px; }
+  .prow .nm { font-size:13px; } .prow .rv { align-self:end; }
   .prow.head { display:none; }
   .prow .nm { grid-area:nm; } .prow .rv { grid-area:rev; } .prow .sp { grid-area:sp; } .prow .sp svg { width:100%; }
   .prow .un, .prow .shr, .prow .ch { display:none; } .prow .meta { grid-area:meta; display:block !important; font-size:12px; color:var(--muted); }
@@ -139,7 +158,7 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
 
 <div class="wrap" id="app" hidden>
   <div class="top">
-    <div><h1>product studio · hq</h1><div class="muted">every product you sell, in one place</div></div>
+    <h1>product studio · hq</h1>
     <div class="tabs" role="tablist" aria-label="View">
       <button class="tab" role="tab" data-tab="reports">reports</button><button class="tab" role="tab" data-tab="ops">live ops</button>
     </div>
@@ -153,23 +172,24 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
           <option value="">more…</option><option value="today">today</option><option value="yesterday">yesterday</option>
           <option value="mtd">this month</option><option value="lm">last month</option><option value="ytd">this year</option><option value="ly">last year</option><option value="custom">custom dates</option>
         </select>
-        <span class="dates" id="r-custom" hidden><input type="date" id="r-from" aria-label="From"> – <input type="date" id="r-to" aria-label="To"></span>
+        <span class="dates" id="r-custom"><input type="date" id="r-from" aria-label="From"> – <input type="date" id="r-to" aria-label="To"></span>
         <span class="grow"></span>
         <select id="r-store" aria-label="Store"><option value="">all stores</option></select>
+        <span class="upd"><span class="muted" id="r-status">…</span><button class="link" id="r-reload" title="load the newest sales from Stripe">↻</button></span>
       </div>
-      <div class="status-row"><span class="muted" id="r-status">loading…</span><span class="status-r"><span id="r-focus"></span><button class="link" id="r-reload" title="load the newest sales from Stripe">↻ refresh</button></span></div>
     </div>
 
     <div class="kpis" id="r-kpis" aria-label="Pick what the chart shows"></div>
 
     <div class="card">
-      <div class="chart-head"><div><h2 id="r-chart-title">revenue</h2><div class="muted small" id="r-chart-sub"></div></div>
-        <div class="seg seg-sm" id="r-group" aria-label="Group by"><button data-v="day">day</button><button data-v="week">week</button><button data-v="month">month</button></div></div>
+      <div class="chart-head"><h2 class="ttl" id="r-chart-title">revenue</h2>
+        <div class="rt"><span class="legend" title="dashed line: the same number of days just before"><i class="ld"></i>before</span>
+        <div class="seg seg-sm" id="r-group" aria-label="Group by"><button data-v="day">day</button><button data-v="week">week</button><button data-v="month">month</button></div></div></div>
       <div class="chart" id="r-chart-box"><svg id="r-svg" role="img" aria-label="Sales chart"></svg><div class="tip" id="r-tip" hidden></div></div>
     </div>
 
     <div class="card">
-      <div class="chart-head"><div><h2>products</h2><div class="muted small">tap a product to focus the whole page on it</div></div></div>
+      <div class="chart-head"><h2>products</h2><button class="link all" id="r-unfocus" disabled>show all</button></div>
       <div class="plist" id="r-products"></div>
     </div>
 
@@ -179,7 +199,7 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
           <div class="seg seg-sm" id="r-dim"><button data-v="source">source</button><button data-v="country">country</button><button data-v="store">store</button></div></div>
         <div id="r-dims"></div>
       </div>
-      <div class="card"><h2>by month</h2><div class="tbl-wrap"><table class="tbl" id="r-months"></table></div></div>
+      <div class="card"><div class="chart-head"><h2>by month</h2></div><div class="tbl-wrap months-box"><table class="tbl" id="r-months"></table></div></div>
     </div>
 
     <div class="card sales-card"><div class="chart-head"><h2>sales</h2><button class="btn ghost" id="r-csv" style="margin:0">download csv</button></div><div id="r-sales" class="sales"></div></div>
@@ -295,6 +315,6 @@ h2 { font:600 17px/1.3 Georgia, serif; color:var(--deep); margin:0 0 10px; }
 })();
 </script>
 <!-- bump ?v= whenever reports.js changes: Cloudflare tells browsers to keep .js files for 4 hours -->
-<script src="/hq-7c4e/reports.js?v=3"></script>
+<script src="/hq-7c4e/reports.js?v=4"></script>
 </body>
 </html>
