@@ -1,5 +1,6 @@
 // Posts a queued @celestwritings post from this Mac, the same way api/ig-post.js does on Vercel.
-// Uses the Facebook token saved in ~/.config/instagram/token (never printed).
+// Uses the never-expiring page token in ~/.config/instagram/celest-page-token if present, else the user token in
+// ~/.config/instagram/token (never printed).
 //   node docs/ig/post-local.js check                 token works? which account? posts nothing
 //   node docs/ig/post-local.js dry  2026-12-08       shows what would be posted, posts nothing
 //   node docs/ig/post-local.js post 2026-12-08       publishes for real (skips if already on the account)
@@ -9,7 +10,8 @@
 const fs = require('fs'), os = require('os'), path = require('path');
 const QUEUE = require('../../api/_lib/ig-queue.json');
 const SITE = 'https://www.eldestdaughtercore.com', API = 'https://graph.facebook.com/v21.0/', USERNAME = 'celestwritings';
-const TOKEN = fs.readFileSync(path.join(os.homedir(), '.config/instagram/token'), 'utf8').trim();
+const DIR = path.join(os.homedir(), '.config/instagram'), PAGE = fs.existsSync(path.join(DIR, 'celest-page-token'));
+const TOKEN = fs.readFileSync(path.join(DIR, PAGE ? 'celest-page-token' : 'token'), 'utf8').trim();
 
 async function graph(p, params = {}, method = 'GET') {
   const body = new URLSearchParams({ ...params, access_token: TOKEN });
@@ -19,6 +21,12 @@ async function graph(p, params = {}, method = 'GET') {
   return data;
 }
 async function igUser() {
+  if (PAGE) {
+    const me = await graph('me', { fields: 'instagram_business_account{id,username}' });
+    const a = me.instagram_business_account;
+    if (!a || a.username !== USERNAME) throw new Error('the page token is not for @' + USERNAME);
+    return a.id;
+  }
   const pages = await graph('me/accounts', { fields: 'instagram_business_account{id,username}' });
   const ig = (pages.data || []).map((p) => p.instagram_business_account).find((a) => a && a.username === USERNAME);
   if (!ig) throw new Error('@' + USERNAME + ' is not reachable with this token');
