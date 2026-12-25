@@ -1,6 +1,6 @@
 // Thank-you page helper: GET /api/order?session_id=cs_… returns the downloads for a paid checkout.
 // Without a valid paid session it returns { paid: false }, so the files are never listed publicly.
-const { filesFor } = require('./_lib/catalog.js');
+const { filesFor, otherStore } = require('./_lib/catalog.js');
 const { fulfilPrint, hasPrint } = require('./_lib/print.js');
 
 module.exports = async (req, res) => {
@@ -13,7 +13,7 @@ module.exports = async (req, res) => {
   try {
     const r = await fetch('https://api.stripe.com/v1/checkout/sessions/' + id + '?expand[]=payment_intent', { headers: { Authorization: 'Bearer ' + secret } });
     const s = await r.json();
-    if (!r.ok || s.status !== 'complete' || s.payment_status === 'unpaid') return res.status(200).json({ paid: false });
+    if (!r.ok || s.status !== 'complete' || s.payment_status === 'unpaid' || otherStore(s)) return res.status(200).json({ paid: false });
     const { lang, keys, files } = filesFor(s);
     // paperback: send it to the printer now if the webhook hasn't already
     let print = null;

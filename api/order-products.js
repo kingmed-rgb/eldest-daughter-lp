@@ -2,6 +2,7 @@
 // so buyers can be split by language from the product itself instead of guessing from the price.
 // Locked with BACKFILL_TOKEN.   /api/order-products?token=...&since=2026-01-01
 const crypto = require('crypto');
+const { otherStore } = require('./_lib/catalog.js');
 
 function tokenOk(given) {
   const want = (process.env.BACKFILL_TOKEN || '').trim();
@@ -30,7 +31,7 @@ module.exports = async (req, res) => {
     let after = null;
     for (let page = 0; page < 30; page++) {
       const list = await stripe('checkout/sessions?limit=100&status=complete' + (since ? '&created[gte]=' + since : '') + (after ? '&starting_after=' + after : ''));
-      sessions.push(...list.data.filter((s) => s.payment_status === 'paid'));
+      sessions.push(...list.data.filter((s) => s.payment_status === 'paid' && !otherStore(s)));
       if (!list.has_more) break;
       after = list.data[list.data.length - 1].id;
     }

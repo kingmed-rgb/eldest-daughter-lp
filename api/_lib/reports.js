@@ -96,7 +96,7 @@ module.exports = async (req, res) => {
       if (linesSum > 0 && Math.abs(linesSum - m.gross) > 0.005) lines = lines.map((l) => Object.assign(l, { amount: l.amount * m.gross / linesSum }));
       push({
         when: new Date(s.created * 1000).toISOString(), order: s.id.slice(-10), currency: 'USD',
-        store: languageOf(s) === 'es' ? 'hijamayor.com' : 'eldestdaughtercore.com', // old payment links too (their source says so)
+        store: md.store ? md.store : languageOf(s) === 'es' ? 'hijamayor.com' : 'eldestdaughtercore.com', // old payment links too (their source says so)
         source: md.source || (s.payment_link ? 'payment link' : 'not tracked'), campaign: md.campaign || '', country: (cd.address || {}).country || '',
       }, lines, m);
     });

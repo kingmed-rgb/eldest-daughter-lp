@@ -12,7 +12,7 @@
 // Opening this URL in a browser (GET) reports whether everything is set up, never the keys.
 
 const crypto = require('crypto');
-const { filesFor, languageOf } = require('./_lib/catalog.js');
+const { filesFor, languageOf, otherStore } = require('./_lib/catalog.js');
 const { fulfilPrint, hasPrint } = require('./_lib/print.js');
 
 const REPLY_TO = 'eldestdaughterbook@gmail.com';
@@ -209,6 +209,7 @@ module.exports = async (req, res) => {
     const wanted = event.type === 'checkout.session.async_payment_succeeded'
       || (event.type === 'checkout.session.completed' && session.payment_status !== 'unpaid');
     if (!wanted || !session || session.object !== 'checkout.session') return res.status(200).json({ ignored: event.type });
+    if (otherStore(session)) return res.status(200).json({ ignored: 'another store' });
     const sent = await sendFor(session);
     if (hasPrint(session)) await fulfilPrint(session).catch((e) => console.error('print from webhook failed:', e.message));
     return res.status(200).json({ sent: true, email_id: sent.id });

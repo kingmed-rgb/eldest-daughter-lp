@@ -40,6 +40,10 @@ function languageOf(session) {
   return 'en';
 }
 
+// This Stripe account also takes payments for another store (the couples book). That store tags every checkout with
+// metadata.store; ours never has it. Anything tagged is not an Eldest order: no files, no emails, no printing.
+const otherStore = (o) => Boolean(o && o.metadata && o.metadata.store);
+
 // Which files a paid checkout session unlocks.
 function filesFor(session) {
   const lang = languageOf(session);
@@ -68,4 +72,4 @@ const PRINT = {
   productionDelayMinutes: 120,            // window to cancel a mistaken order before printing starts
 };
 
-module.exports = { FILES, OFFERS, PRINT, languageOf, filesFor };
+module.exports = { FILES, OFFERS, PRINT, languageOf, filesFor, otherStore };

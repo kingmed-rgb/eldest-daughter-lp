@@ -4,6 +4,7 @@
 // Lists failed payment attempts (with the bank's decline reason) and checkouts that were started but never paid,
 // with the buyer's email when Stripe has one, so a reminder can be sent by hand. Nothing is changed or sent.
 const crypto = require('crypto');
+const { otherStore } = require('./_lib/catalog.js');
 
 function tokenOk(given) {
   const want = (process.env.BACKFILL_TOKEN || '').trim();
@@ -36,7 +37,7 @@ module.exports = async (req, res) => {
   try {
     // failed card attempts
     const charges = await all('charges?limit=100&created[gte]=' + since);
-    const failed = charges.filter((c) => c.status === 'failed').map((c) => ({
+    const failed = charges.filter((c) => c.status === 'failed' && !otherStore(c)).map((c) => ({
       when: iso(c.created), amount: c.amount / 100, currency: c.currency,
       reason: c.outcome && (c.outcome.seller_message || c.outcome.reason), decline_code: (c.outcome && c.outcome.reason) || c.failure_code,
       failure_message: c.failure_message, network_status: c.outcome && c.outcome.network_status, risk: c.outcome && c.outcome.risk_level,
@@ -46,7 +47,7 @@ module.exports = async (req, res) => {
       later_paid: false,
     }));
     // checkouts started and not paid (only those where the buyer typed an email)
-    const sessions = await all('checkout/sessions?limit=100&created[gte]=' + since);
+    const sessions = (await all('checkout/sessions?limit=100&created[gte]=' + since)).filter((s) => !otherStore(s));
     const paidPI = new Set(sessions.filter((s) => s.payment_status === 'paid').map((s) => s.payment_intent));
     const paidEmails = new Set(sessions.filter((s) => s.payment_status === 'paid').map((s) => ((s.customer_details || {}).email || '').toLowerCase()).filter(Boolean));
     failed.forEach((f) => { f.later_paid = paidPI.has(f.payment_intent) || (f.email && paidEmails.has(f.email.toLowerCase())); });

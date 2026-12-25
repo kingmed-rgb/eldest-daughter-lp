@@ -8,6 +8,7 @@
 
 const crypto = require('crypto');
 const { sendFor, stripeGet, languageOf } = require('./stripe-webhook.js');
+const { otherStore } = require('./_lib/catalog.js');
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const mask = (e) => (e ? e.replace(/^(.).*?(.)?@/, (m, a, b) => a + '***' + (b || '') + '@') : null);
@@ -39,6 +40,7 @@ function classify(s) {
   const pi = s.payment_intent && typeof s.payment_intent === 'object' ? s.payment_intent : null;
   const charge = pi && pi.latest_charge && typeof pi.latest_charge === 'object' ? pi.latest_charge : null;
   const email = (s.customer_details && s.customer_details.email) || s.customer_email;
+  if (otherStore(s)) return 'another store';
   if (s.mode !== 'payment' || s.payment_status !== 'paid') return 'not paid';
   if (!email) return 'no email';
   if (charge && (charge.refunded || charge.amount_refunded > 0)) return 'refunded';
